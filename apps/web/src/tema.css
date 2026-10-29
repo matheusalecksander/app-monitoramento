@@ -1,0 +1,81 @@
+/*
+ * Tokens do tema (fonte: docs/design.md). Tema claro apenas.
+ * Os pares texto/fundo são conferidos por `pnpm --filter @monitor/web contraste` (WCAG AA).
+ * Utilitários gerados: bg-bg, bg-surface, text-text, text-text-muted, border-border, bg-primary,
+ * text-camara-fg, bg-camara-bg, text-voto-sim-fg, bg-voto-sim (barra), rounded-sm/md/pill,
+ * text-titulo-pagina, text-titulo-secao, text-titulo-card, text-apoio, text-legenda, text-mini.
+ */
+@theme {
+  --color-bg: #f6f6f2;
+  --color-surface: #ffffff;
+  /* divisor decorativo (cards, linhas); não identifica componente */
+  --color-border: #d6d4cc;
+  /* contorno de campo, botão secundário e etiqueta: 3:1 ou mais */
+  --color-border-forte: #80858e;
+  --color-text: #1b1f23;
+  --color-text-muted: #4b5563;
+  --color-primary: #1d4ed8;
+  --color-primary-soft: #e8eefc;
+  --color-on-primary: #ffffff;
+
+  --color-camara-fg: #115e59;
+  --color-camara-bg: #ddf3f0;
+  --color-senado-fg: #5b21b6;
+  --color-senado-bg: #ede9fe;
+
+  --color-aprovada-fg: #166534;
+  --color-aprovada-bg: #dcfce7;
+  --color-rejeitada-fg: #991b1b;
+  --color-rejeitada-bg: #fee2e2;
+  --color-neutro-fg: #374151;
+  --color-neutro-bg: #e5e7eb;
+  --color-aviso-fg: #7c2d12;
+  --color-aviso-bg: #fff7e6;
+
+  /* barra do placar | texto do selo | fundo do selo */
+  --color-voto-sim: #16a34a;
+  --color-voto-sim-fg: #166534;
+  --color-voto-sim-bg: #dcfce7;
+  --color-voto-nao: #dc2626;
+  --color-voto-nao-fg: #991b1b;
+  --color-voto-nao-bg: #fee2e2;
+  --color-voto-abs: #b45309;
+  --color-voto-abs-fg: #854d0e;
+  --color-voto-abs-bg: #fef3c7;
+  --color-voto-obs: #ea580c;
+  --color-voto-obs-fg: #9a3412;
+  --color-voto-obs-bg: #ffedd5;
+  --color-voto-aus: #6b7280;
+  --color-voto-aus-fg: #374151;
+  --color-voto-aus-bg: #e5e7eb;
+  --color-voto-secreto-fg: #1e3a8a;
+  --color-voto-secreto-bg: #dbeafe;
+
+  --font-sans: 'Inter Variable', Inter, system-ui, sans-serif;
+
+  /* Escala de espaço do design: 1=4px, 2=8, 3=12, 4=16, 5=24, 6=32, 7=48.
+     No Tailwind use p-1, p-2, p-3, p-4, p-6, p-8, p-12 (a escala padrão já é múltipla de 4px). */
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-pill: 999px;
+
+  --text-titulo-pagina: 1.75rem;
+  --text-titulo-pagina--line-height: 2.125rem;
+  --text-titulo-pagina--font-weight: 700;
+  --text-titulo-secao: 1.25rem;
+  --text-titulo-secao--line-height: 1.625rem;
+  --text-titulo-secao--font-weight: 700;
+  --text-titulo-card: 1.0625rem;
+  --text-titulo-card--line-height: 1.5rem;
+  --text-titulo-card--font-weight: 600;
+  --text-corpo: 1rem;
+  --text-corpo--line-height: 1.5rem;
+  --text-apoio: 0.875rem;
+  --text-apoio--line-height: 1.25rem;
+  --text-legenda: 0.8125rem;
+  --text-legenda--line-height: 1.125rem;
+  --text-legenda--font-weight: 600;
+  --text-mini: 0.75rem;
+  --text-mini--line-height: 1rem;
+}

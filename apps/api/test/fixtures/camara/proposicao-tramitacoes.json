@@ -1,0 +1,58 @@
+{
+ "dados": [
+  {
+   "dataHora": "2024-08-30T00:00",
+   "sequencia": 1,
+   "siglaOrgao": "MESA",
+   "uriOrgao": "https://dadosabertos.camara.leg.br/api/v2/orgaos/4",
+   "uriUltimoRelator": null,
+   "regime": "Urgência (Art. 155, RICD)",
+   "descricaoTramitacao": "Publicação de Documento",
+   "codTipoTramitacao": "611",
+   "descricaoSituacao": "Transformado em Norma Jurídica",
+   "codSituacao": 1140,
+   "despacho": "Recebido Ofício 902/2024SF, que, submete à revisão da Câmara dos Deputados Projeto de Lei n° 226, de 2024, de autoria do Senador Flávio Dino, que \"Altera o Decreto-Lei n° 3.689, de 3 de outubro de 1941 (Código de Processo Penal), para dispor sobre as circunstâncias que recomendam a conversão da prisão em flagrante em preventiva, sobre a coleta de material biológico para obtenção e armazenamento do perfil genético do custodiado e sobre os critérios para aferição da periculosidade do agente para concessão de prisão preventiva, inclusive quando da audiência de custódia\".",
+   "url": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2472056",
+   "ambito": "Regimental",
+   "apreciacao": "Proposição Sujeita à Apreciação do Plenário"
+  },
+  {
+   "dataHora": "2024-08-30T18:02",
+   "sequencia": 2,
+   "siglaOrgao": "PLEN",
+   "uriOrgao": "https://dadosabertos.camara.leg.br/api/v2/orgaos/180",
+   "uriUltimoRelator": null,
+   "regime": "Urgência (Art. 155, RICD)",
+   "descricaoTramitacao": "Apresentação de Proposição",
+   "codTipoTramitacao": "100",
+   "descricaoSituacao": "Aguardando Envio ao Senado Federal",
+   "codSituacao": 1293,
+   "despacho": "Apresentação do PL n. 226/2024 (Projeto de Lei), pelo Senado Federal, que \"Altera o Decreto-Lei nº 3.689, de 3 de outubro de 1941 (Código de Processo Penal), para dispor sobre as circunstâncias que recomendam a conversão da prisão em flagrante em preventiva, sobre a coleta de material biológico para obtenção e armazenamento do perfil genético do custodiado e sobre os critérios para aferição da periculosidade do agente para concessão de prisão preventiva, inclusive quando da audiência de custódia\".",
+   "url": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2472055",
+   "ambito": "Regimental",
+   "apreciacao": "Proposição Sujeita à Apreciação do Plenário"
+  },
+  {
+   "dataHora": "2026-01-14T00:00",
+   "sequencia": 74,
+   "siglaOrgao": "MESA",
+   "uriOrgao": "https://dadosabertos.camara.leg.br/api/v2/orgaos/4",
+   "uriUltimoRelator": "https://dadosabertos.camara.leg.br/api/v2/deputados/141516",
+   "regime": "Urgência (Art. 155, RICD)",
+   "descricaoTramitacao": "Apresentação de Proposição",
+   "codTipoTramitacao": "100",
+   "descricaoSituacao": "Transformado em Norma Jurídica",
+   "codSituacao": 1140,
+   "despacho": "Recebido Ofício nº 1447, do Senado Federal que comunica a restituição de autógrafo do PL 226/2024, sancionado.",
+   "url": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3074714",
+   "ambito": "Regimental",
+   "apreciacao": "Proposição Sujeita à Apreciação do Plenário"
+  }
+ ],
+ "links": [
+  {
+   "rel": "self",
+   "href": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2456284/tramitacoes"
+  }
+ ]
+}

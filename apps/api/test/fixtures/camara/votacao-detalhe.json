@@ -1,0 +1,48 @@
+{
+ "dados": {
+  "id": "2481721-32",
+  "uri": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2481721-32",
+  "data": "2025-09-09",
+  "dataHoraRegistro": "2025-09-09T20:21:54",
+  "siglaOrgao": "PLEN",
+  "uriOrgao": "https://dadosabertos.camara.leg.br/api/v2/orgaos/180",
+  "idOrgao": 180,
+  "uriEvento": "https://dadosabertos.camara.leg.br/api/v2/eventos/79107",
+  "idEvento": 79107,
+  "descricao": "Aprovado o Projeto de Lei Complementar nº 92, de 2024. Sim: 425; Não: 1; Total: 426.",
+  "aprovacao": 1,
+  "descUltimaAberturaVotacao": "Votação em turno único.",
+  "dataHoraUltimaAberturaVotacao": "2025-09-09T20:11:54",
+  "ultimaApresentacaoProposicao": {
+   "dataHoraRegistro": "2025-09-09T20:05:16",
+   "descricao": "Parecer proferido em Plenário pelo Relator, Dep. Joaquim Passarinho (PL-PA) pela:\r\n• Comissão de Finanças e Tributação, ",
+   "uriProposicaoCitada": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2559381"
+  },
+  "efeitosRegistrados": [],
+  "objetosPossiveis": [
+   {
+    "id": 2559381,
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2559381",
+    "siglaTipo": "PPP",
+    "codTipo": 192,
+    "numero": 1,
+    "ano": 0,
+    "ementa": "Parecer proferido em Plenário pelo Relator, Dep. Joaquim Passarinho (PL-PA) pela: • Comissão de Finanças e Tributação, q",
+    "dataApresentacao": "2025-09-09T13:55"
+   }
+  ],
+  "proposicoesAfetadas": [
+   {
+    "id": 2481721,
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2481721",
+    "siglaTipo": "PLP",
+    "codTipo": 140,
+    "numero": 92,
+    "ano": 2024,
+    "ementa": "Altera a Lei Complementar nº 116, de 31 de julho de 2003, para explicitar que o Imposto Sobre Serviços de Qualquer Natureza (ISS) incidente sobre os serviços de guincho intramunicipal, de guindaste e de içamento é devido no local da execução da obra.",
+    "dataApresentacao": "2024-12-19T11:16"
+   }
+  ]
+ },
+ "links": []
+}

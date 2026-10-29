@@ -1,0 +1,49 @@
+{
+ "dados": [
+  {
+   "id": "2554698-23",
+   "uri": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2554698-23",
+   "data": "2025-09-09",
+   "dataHoraRegistro": "2025-09-09T21:04:23",
+   "siglaOrgao": "PLEN",
+   "uriOrgao": "https://dadosabertos.camara.leg.br/api/v2/orgaos/180",
+   "uriEvento": "https://dadosabertos.camara.leg.br/api/v2/eventos/79107",
+   "proposicaoObjeto": null,
+   "uriProposicaoObjeto": null,
+   "descricao": "Aprovada a Redação Final, assinada pelo relator, Dep. Túlio Gadêlha (REDE-PE).",
+   "aprovacao": 1
+  },
+  {
+   "id": "2554698-20",
+   "uri": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2554698-20",
+   "data": "2025-09-09",
+   "dataHoraRegistro": "2025-09-09T21:03:22",
+   "siglaOrgao": "PLEN",
+   "uriOrgao": "https://dadosabertos.camara.leg.br/api/v2/orgaos/180",
+   "uriEvento": "https://dadosabertos.camara.leg.br/api/v2/eventos/79107",
+   "proposicaoObjeto": null,
+   "uriProposicaoObjeto": null,
+   "descricao": "Aprovado o Substitutivo ao Projeto de Decreto Legislativo nº 653, de 2025, adotado pelo relator da Comissão da Amazônia e dos Povos Originários e Tradicionais.",
+   "aprovacao": 1
+  },
+  {
+   "id": "2481721-32",
+   "uri": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2481721-32",
+   "data": "2025-09-09",
+   "dataHoraRegistro": "2025-09-09T20:21:54",
+   "siglaOrgao": "PLEN",
+   "uriOrgao": "https://dadosabertos.camara.leg.br/api/v2/orgaos/180",
+   "uriEvento": "https://dadosabertos.camara.leg.br/api/v2/eventos/79107",
+   "proposicaoObjeto": null,
+   "uriProposicaoObjeto": null,
+   "descricao": "Aprovado o Projeto de Lei Complementar nº 92, de 2024. Sim: 425; Não: 1; Total: 426.",
+   "aprovacao": 1
+  }
+ ],
+ "links": [
+  {
+   "rel": "self",
+   "href": "https://dadosabertos.camara.leg.br/api/v2/eventos/79107/votacoes"
+  }
+ ]
+}

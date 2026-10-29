@@ -1,0 +1,46 @@
+{
+  "LicencaParlamentar": {
+    "noNamespaceSchemaLocation": "https://legis.senado.leg.br/dadosabertos/dados/LicencaParlamentarv6.xsd",
+    "Metadados": {
+      "Versao": "29/10/2026 15:47:21",
+      "VersaoServico": "6",
+      "DataVersaoServico": "2021-09-09",
+      "DescricaoDataSet": "Retorna a relação de Licenças do Senador informado no parâmetro."
+    },
+    "Parlamentar": {
+      "Codigo": "5012",
+      "Nome": "Randolfe Rodrigues",
+      "Licencas": {
+        "Licenca": [
+          {
+            "Codigo": "23579",
+            "DataInicio": "2025-05-20",
+            "DataInicioPrevista": "2025-05-20",
+            "DataFim": "2025-05-20",
+            "DataFimPrevista": "2025-05-20",
+            "SiglaTipoAfastamento": "LICENCA_ATIVIDADE_PARLAMENTAR",
+            "DescricaoTipoAfastamento": "Missão política ou cultural de interesse parlamentar"
+          },
+          {
+            "Codigo": "23120",
+            "DataInicio": "2025-04-14",
+            "DataInicioPrevista": "2025-04-14",
+            "DataFim": "2025-04-15",
+            "DataFimPrevista": "2025-04-15",
+            "SiglaTipoAfastamento": "LICENCA_ATIVIDADE_PARLAMENTAR",
+            "DescricaoTipoAfastamento": "Missão política ou cultural de interesse parlamentar"
+          },
+          {
+            "Codigo": "23084",
+            "DataInicio": "2025-04-09",
+            "DataInicioPrevista": "2025-04-09",
+            "DataFim": "2025-04-15",
+            "DataFimPrevista": "2025-04-15",
+            "SiglaTipoAfastamento": "LICENCA_ATIVIDADE_PARLAMENTAR",
+            "DescricaoTipoAfastamento": "Missão política ou cultural de interesse parlamentar"
+          }
+        ]
+      }
+    }
+  }
+}

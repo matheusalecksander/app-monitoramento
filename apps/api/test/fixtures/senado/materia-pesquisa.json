@@ -1,0 +1,32 @@
+{
+  "PesquisaBasicaMateria": {
+    "noNamespaceSchemaLocation": "https://legis.senado.leg.br/dadosabertos/dados/PesquisaBasicaMateriav7.xsd",
+    "Metadados": {
+      "Versao": "29/10/2026 15:48:49",
+      "VersaoServico": "7",
+      "DataVersaoServico": "2021-08-18",
+      "DescricaoDataSet": "Retorna as matérias que satisfazem aos parâmetros informados",
+      "Descontinuacao": {
+        "DataDepreciacao": "2025-03-18",
+        "DataDesativacaoCompleta": "2026-02-01",
+        "UrlServicoSubstituto": "https://legis.senado.leg.br/dadosabertos/processo"
+      }
+    },
+    "Materias": {
+      "Materia": [
+        {
+          "Codigo": "175895",
+          "IdentificacaoProcesso": "9111471",
+          "DescricaoIdentificacao": "PL 5503/2026",
+          "Sigla": "PL",
+          "Numero": "05503",
+          "Ano": "2026",
+          "Ementa": "Altera a Lei nº 8.080, de 19 de setembro de 1990 - Lei Orgânica da Saúde, para dispor sobre o requerimento administrativo para fornecimento de medicamento destinado ao tratamento de pessoa com câncer.",
+          "Autor": "Senadora Dra. Eudócia (PSDB/AL)",
+          "Data": "2026-10-01",
+          "UrlDetalheMateria": "https://legis.senado.leg.br/dadosabertos/materia/175895"
+        }
+      ]
+    }
+  }
+}

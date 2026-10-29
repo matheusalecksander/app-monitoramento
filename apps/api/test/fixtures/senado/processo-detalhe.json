@@ -1,0 +1,166 @@
+{
+  "id": 9111471,
+  "codigoMateria": 175895,
+  "identificacao": "PL 5503/2026",
+  "sigla": "PL",
+  "descricaoSigla": "Projeto de Lei",
+  "numero": "5503",
+  "ano": 2026,
+  "objetivo": "Iniciadora",
+  "casaIdentificadora": "SF",
+  "siglaEnteIdentificador": "SF",
+  "identificacaoExterna": {},
+  "conteudo": {
+    "id": 7672106,
+    "idTipo": 11,
+    "siglaTipo": "NORMA_GERAL",
+    "tipo": "Norma Geral",
+    "ementa": "Altera a Lei nº 8.080, de 19 de setembro de 1990 - Lei Orgânica da Saúde, para dispor sobre o requerimento administrativo para fornecimento de medicamento destinado ao tratamento de pessoa com câncer.",
+    "tipoNormaIndicada": "LEI"
+  },
+  "documento": {
+    "id": 10325897,
+    "siglaTipo": "PROJETO_LEI_ORDINARIA",
+    "tipo": "Projeto de Lei Ordinária",
+    "dataApresentacao": "2026-10-01",
+    "indexacao": " ALTERAÇÃO ,  LEI FEDERAL ,  LEI ORGANICA DA SAUDE ,  PRIORIDADE ,  TRAMITAÇÃO ,  PROCEDIMENTO ,  REQUERIMENTO ,  MEDICAMENTOS ,  TRATAMENTO MEDICO ,  CANCER ,  AMBITO ,  SISTEMA UNICO DE SAUDE (SUS) .",
+    "url": "https://legis.senado.gov.br/sdleg-getter/dadosabertos/documento/c870a6cc-8c8f-4fc6-bfc5-601e31410b00",
+    "autoria": [
+      {
+        "autor": "Dra. Eudócia",
+        "sexo": "F",
+        "siglaTipo": "SENADOR",
+        "descricaoTipo": "SENADOR",
+        "ordem": 1,
+        "outrosAutoresNaoInformados": "Não",
+        "codigoParlamentar": 5906,
+        "uf": "AL",
+        "siglaPartido": "PSDB",
+        "partido": "Partido da Social Democracia Brasileira",
+        "siglaCargo": "SENADOR",
+        "cargo": "Senadora",
+        "idEnte": 1,
+        "siglaEnte": "SF",
+        "casaEnte": "SF",
+        "ente": "Senado Federal"
+      }
+    ],
+    "resumoAutoria": "Senadora Dra. Eudócia (PSDB/AL)"
+  },
+  "tramitando": "Sim",
+  "dataInicioEfetivo": "2026-10-01",
+  "situacaoAtual": "AGUARDANDO DESPACHO",
+  "siglaSituacaoAtual": "AGDESP",
+  "dataSituacaoAtual": "2026-10-01",
+  "classificacoes": [
+    {
+      "codigo": 33809168,
+      "descricao": "Saúde Pública",
+      "descricaoHierarquia": "Política Social / Saúde / Saúde Pública"
+    }
+  ],
+  "autoriaIniciativa": [
+    {
+      "autor": "Dra. Eudócia",
+      "sexo": "F",
+      "siglaTipo": "SENADOR",
+      "descricaoTipo": "SENADOR",
+      "ordem": 1,
+      "outrosAutoresNaoInformados": "Não",
+      "codigoParlamentar": 5906,
+      "uf": "AL",
+      "siglaPartido": "PSDB",
+      "partido": "Partido da Social Democracia Brasileira",
+      "siglaCargo": "SENADOR",
+      "cargo": "Senadora",
+      "idEnte": 1,
+      "siglaEnte": "SF",
+      "casaEnte": "SF",
+      "ente": "Senado Federal"
+    }
+  ],
+  "idProcessoCasaInicial": 9111471,
+  "identificacaoProcessoInicial": "PL 5503/2026",
+  "siglaCasaIniciadora": "SF",
+  "comissaoMpv": "{}",
+  "autuacoes": [
+    {
+      "numero": 1,
+      "descricao": "Autuação Principal",
+      "codigoColegiadoControleAtual": 1998,
+      "casaColegiadoControleAtual": "SF",
+      "siglaColegiadoControleAtual": "PLEN",
+      "nomeColegiadoControleAtual": "Plenário do Senado Federal",
+      "idEnteControleAtual": 55312,
+      "siglaEnteControleAtual": "SLSF",
+      "nomeEnteControleAtual": "Secretaria Legislativa do Senado Federal",
+      "situacoes": [
+        {
+          "idTipo": 175,
+          "sigla": "AGDESP",
+          "descricao": "AGUARDANDO DESPACHO",
+          "inicio": "2026-10-01",
+          "colegiado": {
+            "codigo": 1998,
+            "casa": "SF",
+            "sigla": "PLEN",
+            "nome": "Plenário do Senado Federal"
+          },
+          "enteAdministrativo": {
+            "id": 55312,
+            "casa": "SF",
+            "sigla": "SLSF",
+            "nome": "Secretaria Legislativa do Senado Federal"
+          }
+        }
+      ],
+      "informesLegislativos": [
+        {
+          "id": 2317761,
+          "data": "2026-10-01 12:30:39",
+          "colegiado": {
+            "codigo": 1998,
+            "casa": "SF",
+            "sigla": "PLEN",
+            "nome": "Plenário do Senado Federal"
+          },
+          "enteAdministrativo": {
+            "id": 55312,
+            "casa": "SF",
+            "sigla": "SLSF",
+            "nome": "Secretaria Legislativa do Senado Federal"
+          },
+          "descricao": "Autuado o Projeto de Lei nº 5503/2026. O projeto vai à publicação.",
+          "idSituacaoIniciada": 175,
+          "siglaSituacaoIniciada": "AGDESP",
+          "documentosAssociados": [
+            {
+              "id": 10325900,
+              "tipo": "Avulso inicial da matéria",
+              "siglaTipo": "AVULSO_INICIAL",
+              "identificacao": "Avulso inicial da matéria - SF261089623237",
+              "descricao": "-",
+              "data": "2026-10-01T00:00:00",
+              "autoria": "Senado Federal",
+              "url": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/5ffb84df-501d-4e78-90ea-9d7f8952f2a8"
+            },
+            {
+              "id": 10325897,
+              "tipo": "Projeto de Lei Ordinária",
+              "siglaTipo": "PROJETO_LEI_ORDINARIA",
+              "identificacao": "PL 5503/2026",
+              "descricao": "Altera a Lei nº 8.080, de 19 de setembro de 1990 - Lei Orgânica da Saúde, para dispor sobre o requerimento administrativo para fornecimento de medicamento destinado ao tratamento de pessoa com câncer.",
+              "data": "2026-10-01T12:30:20",
+              "autoria": "Senadora Dra. Eudócia (PSDB/AL)",
+              "url": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/c870a6cc-8c8f-4fc6-bfc5-601e31410b00"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "deliberacao": {},
+  "normaGerada": {},
+  "ultimaInformacaoAtualizada": "PUBLICACAO_OFICIAL",
+  "dthUltimaAtualizacao": "2026-10-06T15:15:01.050000"
+}

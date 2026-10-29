@@ -1,0 +1,141 @@
+{
+  "AgendaPlenario": {
+    "noNamespaceSchemaLocation": "https://legis.senado.leg.br/dadosabertos/dados/AgendaPlenariov2.xsd",
+    "Metadados": {
+      "Versao": "29/10/2026 15:44:17",
+      "VersaoServico": "2",
+      "DataVersaoServico": "2019-10-15",
+      "DescricaoDataSet": "Retorna a Agenda do dia nos Plenários do Senado e Congresso."
+    },
+    "Sessoes": {
+      "Sessao": [
+        {
+          "DiaUtil": "28",
+          "Data": "2026-10-28",
+          "DiaSemana": "quarta-feira",
+          "Mes": "Outubro",
+          "Horario": "16 horas ",
+          "Hora": "16:00",
+          "NumeroSessao": "138ª SESSÃO ",
+          "TipoSessao": "SESSÃO DELIBERATIVA EXTRAORDINÁRIA ",
+          "LocalSessao": "Plenário do Senado Federal",
+          "CodigoSessao": "593614",
+          "Casa": "SF",
+          "SessaoLegislativa": "4",
+          "Legislatura": "57",
+          "CodigoSituacaoSessao": "40",
+          "SituacaoSessao": "Encerrada",
+          "Realizada": {
+            "Status": "Sim"
+          },
+          "PautaConfirmada": "Sim",
+          "TipoPresenca": "S",
+          "DescricaoTipoPresenca": "Semipresencial",
+          "Oradores": {
+            "TipoOrador": [
+              {
+                "DescricaoTipoOrador": "Oradores Inscritos",
+                "CodigoTipoOrador": "13",
+                "OradorSessao": {
+                  "Orador": [
+                    {
+                      "Ordem": "1",
+                      "Parlamentar": "Senador Paulo Paim",
+                      "IndicadorCancelado": "N"
+                    },
+                    {
+                      "Ordem": "2",
+                      "Parlamentar": "Senador Zequinha Marinho",
+                      "IndicadorCancelado": "N"
+                    },
+                    {
+                      "Ordem": "3",
+                      "Parlamentar": "Senador Sargento Reginauro",
+                      "IndicadorCancelado": "N"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "Materias": {
+            "Materia": [
+              {
+                "CodigoMateria": "176127",
+                "Identificacao": "REQUERIMENTO N° 732, DE 2026",
+                "SiglaMateria": "RQS",
+                "NumeroMateria": "00732",
+                "AnoMateria": "2026",
+                "DescricaoIdentificacaoMateria": "RQS 732/2026",
+                "SiglaCasaIniciadora": "SF",
+                "Ementa": "Solicita a realização de Sessão Especial destinada a homenagear grandes nomes do esporte brasileiro, em alusão ao Dia do Atleta, celebrado anualmente em 21 de dezembro.",
+                "Apreciacao": "Votação, em turno único",
+                "ApreciacaoPapeleta": "Votação, em turno único, do Requerimento n° 732 de 2026, da Senadora Leany Lemos e outros Senadores, que",
+                "EmentaPapeleta": "solicita a realização de Sessão Especial destinada a homenagear grandes nomes do esporte brasileiro, em alusão ao Dia do Atleta, celebrado anualmente em 21 de dezembro.",
+                "NomeAutor": "Leany Lemos",
+                "TipoPauta": "E",
+                "DescricaoTipoPauta": "Extrapauta",
+                "SequenciaOrdem": "1"
+              },
+              {
+                "CodigoMateria": "176118",
+                "Identificacao": "PROJETO DE LEI Nº 5.649, DE 2026\n\n",
+                "SiglaMateria": "PL",
+                "NumeroMateria": "05649",
+                "AnoMateria": "2026",
+                "DescricaoObjetivoProcesso": "Revisora",
+                "DescricaoIdentificacaoMateria": "PL 5649/2026",
+                "SiglaCasaIniciadora": "CD",
+                "Ementa": "Autoriza a concessão de apoio financeiro aos produtores independentes de cana-de-açúcar da Região Nordeste no exercício de 2026 e a destinação de recursos a linhas de financiamento reembolsável para a renovação de frota; altera as Leis nºs 9.818, de 23 de agosto de 1999, 11.540, de 12 de novembro de 2007, e 14.947, de 2 de agosto de 2024; e dá outras providências.",
+                "Parecer": "Parecer nº 210, de 2026, de Plenário, Relator:  Senador Fernado Dueire, favorável ao projeto e contrário às emendas nºs 1 e 2 de Plenário.",
+                "Apreciacao": "-",
+                "ApreciacaoPapeleta": "Projeto de Lei nº 5.649, de 2026, do Deputado Augusto Coutinho, que",
+                "EmentaPapeleta": "autoriza a concessão de apoio financeiro aos produtores independentes de cana-de-açúcar da Região Nordeste no exercício de 2026 e a destinação de recursos a linhas de financiamento reembolsável para a renovação de frota; altera as Leis nºs 9.818, de 23 de agosto de 1999, 11.540, de 12 de novembro de 2007, e 14.947, de 2 de agosto de 2024; e dá outras providências.",
+                "NomeAutor": "Augusto Coutinho",
+                "TipoPauta": "O",
+                "DescricaoTipoPauta": "Pauta",
+                "SequenciaOrdem": "1"
+              },
+              {
+                "CodigoMateria": "176090",
+                "Identificacao": "REQ N° 367/2026 - CDIR\n",
+                "SiglaMateria": "REQ",
+                "NumeroMateria": "00367",
+                "AnoMateria": "2026",
+                "SiglaComissaoRequerimento": "CDIR",
+                "DescricaoIdentificacaoMateria": "REQ 367/2026 - CDIR",
+                "SiglaCasaIniciadora": "SF",
+                "Ementa": "Solicita, com fundamento no art. 40 do Regimento Interno, licença dos trabalhos da Casa para participar de missão oficial, nos termos da autorização da Presidência do Senado Federal.",
+                "Apreciacao": "Votação, em turno único",
+                "ApreciacaoPapeleta": "Votação, em turno único, do Requerimento n° 367/2026, do Senador Jorge Seif, que\n",
+                "EmentaPapeleta": "solicita, com fundamento no art. 40 do Regimento Interno, licença dos trabalhos da Casa para participar de missão oficial, nos termos da autorização da Presidência do Senado Federal.",
+                "NomeAutor": "Jorge Seif",
+                "TipoPauta": "E",
+                "DescricaoTipoPauta": "Extrapauta",
+                "SequenciaOrdem": "2"
+              },
+              {
+                "CodigoMateria": "174944",
+                "Identificacao": "PROJETO DE LEI DE CONVERSÃO Nº 12, DE 2026\n\n",
+                "SiglaMateria": "MPV",
+                "NumeroMateria": "01375",
+                "AnoMateria": "2026",
+                "DescricaoIdentificacaoMateria": "MPV 1375/2026",
+                "SiglaCasaIniciadora": "CN",
+                "Ementa": "Amplia o rol de Carreiras e Planos Especiais de Cargos cujos ocupantes fazem jus à indenização de que trata a Lei nº 12.855, de 2 de setembro de 2013; altera o disciplinamento da vantagem; altera a Lei nº 15.367, de 30 de março de 2026, para admitir que as pessoas de que tratam o art. 6º da Emenda Constitucional nº 79, de 27 de maio de 2014, e o art. 6º da Emenda Constitucional nº 98, de 6 de dezembro de 2017, exerçam o direito de opção de que tratam os art. 52 a art. 54 da referida Lei; regulamenta o processo de enquadramento dos servidores dos ex-Territórios; amplia o escopo do Fundo Especial de Desenvolvimento e Aperfeiçoamento das Atividades de Fiscalização (Fundaf); disciplina a gestão dos cargos de engenheiro, arquiteto, economista, estatístico e geólogo; estabelece a exigência de nível superior para ingresso no cargo de Técnico do Banco Central do Brasil e transforma cargos efetivos vagos (proveniente da Medida Provisória nº 1.375, de 2026).",
+                "Parecer": "Parecer nº 1, de 2026, da Comissão Mista, Relator: Senador Eduardo Gomes, favorável à medida provisória e a parte das emendas, na forma do projeto de lei de conversão apresentado.",
+                "Apreciacao": "Discussão, em turno único",
+                "ApreciacaoPapeleta": "Discussão, em turno único, do Projeto de Lei de Conversão nº 12, de 2026, que",
+                "EmentaPapeleta": "amplia o rol de Carreiras e Planos Especiais de Cargos cujos ocupantes fazem jus à indenização de que trata a Lei nº 12.855, de 2 de setembro de 2013; altera o disciplinamento da vantagem; altera a Lei nº 15.367, de 30 de março de 2026, para admitir que as pessoas de que tratam o art. 6º da Emenda Constitucional nº 79, de 27 de maio de 2014, e o art. 6º da Emenda Constitucional nº 98, de 6 de dezembro de 2017, exerçam o direito de opção de que tratam os art. 52 a art. 54 da referida Lei; regulamenta o processo de enquadramento dos servidores dos ex-Territórios; amplia o escopo do Fundo Especial de Desenvolvimento e Aperfeiçoamento das Atividades de Fiscalização (Fundaf); disciplina a gestão dos cargos de engenheiro, arquiteto, economista, estatístico e geólogo; estabelece a exigência de nível superior para ingresso no cargo de Técnico do Banco Central do Brasil e transforma cargos efetivos vagos (proveniente da Medida Provisória nº 1.375, de 2026).",
+                "NomeAutor": "Presidência da República",
+                "TipoPauta": "O",
+                "DescricaoTipoPauta": "Pauta",
+                "SequenciaOrdem": "2"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

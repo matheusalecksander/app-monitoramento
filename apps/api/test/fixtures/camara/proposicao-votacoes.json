@@ -1,0 +1,36 @@
+{
+ "dados": [
+  {
+   "id": "2456284-57",
+   "uri": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2456284-57",
+   "data": "2025-10-21",
+   "dataHoraRegistro": "2025-10-21T20:20:39",
+   "siglaOrgao": "PLEN",
+   "uriOrgao": "https://dadosabertos.camara.leg.br/api/v2/orgaos/180",
+   "uriEvento": "https://dadosabertos.camara.leg.br/api/v2/eventos/79930",
+   "proposicaoObjeto": null,
+   "uriProposicaoObjeto": null,
+   "descricao": "Aprovada a Redação Final assinada pelo relator, Dep. Paulo Abi-ackel (PSDB/MG).",
+   "aprovacao": 1
+  },
+  {
+   "id": "2456284-55",
+   "uri": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2456284-55",
+   "data": "2025-10-21",
+   "dataHoraRegistro": "2025-10-21T20:20:12",
+   "siglaOrgao": "PLEN",
+   "uriOrgao": "https://dadosabertos.camara.leg.br/api/v2/orgaos/180",
+   "uriEvento": "https://dadosabertos.camara.leg.br/api/v2/eventos/79930",
+   "proposicaoObjeto": null,
+   "uriProposicaoObjeto": null,
+   "descricao": "Rejeitada a Emenda de Plenário nº 1 ao Substitutivo.",
+   "aprovacao": 0
+  }
+ ],
+ "links": [
+  {
+   "rel": "self",
+   "href": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2456284/votacoes"
+  }
+ ]
+}

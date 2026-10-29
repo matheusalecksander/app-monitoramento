@@ -1,0 +1,82 @@
+{
+ "dados": [
+  {
+   "ordem": 1,
+   "topico": "Requerimentos de Urgência Art. 155",
+   "regime": "Matéria Sobre a Mesa",
+   "codRegime": 99,
+   "titulo": "REQ 3753/2025",
+   "proposicao_": {
+    "id": 2558261,
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2558261",
+    "siglaTipo": "REQ",
+    "codTipo": 392,
+    "numero": 3753,
+    "ano": 2025,
+    "ementa": "Requer regime de urgência para apreciação do Projeto de Lei nº 226, de 2024, que altera o Decreto-Lei nº 3.689, de 3 de outubro de 1941 (Código de Processo Penal), para dispor sobre as circunstâncias que recomendam a conversão da prisão em flagrante em preventiva, sobre a coleta de material biológico para obtenção e armazenamento do perfil genético do custodiado e sobre os critérios para aferição da periculosidade do agente para concessão de prisão preventiva, inclusive quando da audiência de custódia.",
+    "dataApresentacao": "2025-09-09T13:34"
+   },
+   "relator": null,
+   "textoParecer": null,
+   "proposicaoRelacionada_": {
+    "id": 2456284,
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2456284",
+    "siglaTipo": "PL",
+    "codTipo": "139",
+    "numero": "226",
+    "ano": "2024",
+    "ementa": "Altera o Decreto-Lei nº 3.689, de 3 de outubro de 1941 (Código de Processo Penal), para dispor sobre as circunstâncias que recomendam a conversão da prisão em flagrante em preventiva, sobre a coleta de material biológico para obtenção e armazenamento do perfil genético do custodiado e sobre os critérios para aferição da periculosidade do agente para concessão de prisão preventiva, inclusive quando da audiência de custódia.",
+    "dataApresentacao": null
+   },
+   "uriVotacao": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2558261-8/",
+   "situacaoItem": "Matéria sobre a Mesa. Encaminhou a Votação o Dep. Coronel Assis (UNIÃO-MT). Aprovado o Requerimento de Urgência (Art. 155 do RICD). Sim: 350; Não: 94; Total: 444."
+  },
+  {
+   "ordem": 5,
+   "topico": "Discussão",
+   "regime": "Urgência (Art. 155, RICD)",
+   "codRegime": 21,
+   "titulo": "PL 1312/2025",
+   "proposicao_": {
+    "id": 2560317,
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2560317",
+    "siglaTipo": "PEP",
+    "codTipo": 442,
+    "numero": 1,
+    "ano": 0,
+    "ementa": "Parecer à Emenda de Plenário proferido pelo Relator, Dep. Luis Tibé (AVANTE-MG) pela: • Comissão de Administração e Serviço Público, que con",
+    "dataApresentacao": "2025-03-28T15:59"
+   },
+   "relator": {
+    "id": 160510,
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/deputados/160510",
+    "nome": "Luis Tibé",
+    "siglaPartido": "AVANTE",
+    "uriPartido": "https://dadosabertos.camara.leg.br/api/v2/partidos/36898",
+    "siglaUf": "MG",
+    "idLegislatura": 57,
+    "urlFoto": "https://www.camara.leg.br/internet/deputado/bandep/160510.jpg",
+    "email": "dep.luistibe@camara.leg.br"
+   },
+   "textoParecer": "Parecer à Emenda de Plenário proferido pelo Relator, Dep. Luis Tibé (AVANTE-MG) pela:\r\n• Comissão de",
+   "proposicaoRelacionada_": {
+    "id": 2490985,
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/proposicoes/2490985",
+    "siglaTipo": "PL",
+    "codTipo": "139",
+    "numero": "1312",
+    "ano": "2025",
+    "ementa": "Autoriza a criação da Fundação CAIXA.",
+    "dataApresentacao": null
+   },
+   "uriVotacao": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2490985-54/",
+   "situacaoItem": "Discussão em turno único. Parecer proferido em Plenário pelo Relator, Dep. Luis Tibé (AVANTE-MG) pela:• Comissão de Administração e Serviço Público, que conclui pela aprovação do Projeto de Lei nº 1.3"
+  }
+ ],
+ "links": [
+  {
+   "rel": "self",
+   "href": "https://dadosabertos.camara.leg.br/api/v2/eventos/79107/pauta"
+  }
+ ]
+}

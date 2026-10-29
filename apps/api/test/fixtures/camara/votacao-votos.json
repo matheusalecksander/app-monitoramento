@@ -1,0 +1,85 @@
+{
+ "dados": [
+  {
+   "tipoVoto": "Sim",
+   "dataRegistroVoto": "2025-09-09T20:21:14",
+   "deputado_": {
+    "id": 220631,
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/deputados/220631",
+    "nome": "Samuel Viana",
+    "siglaPartido": "REPUBLICANOS",
+    "uriPartido": "https://dadosabertos.camara.leg.br/api/v2/partidos/37908",
+    "siglaUf": "MG",
+    "idLegislatura": 57,
+    "urlFoto": "https://www.camara.leg.br/internet/deputado/bandep/220631.jpg",
+    "email": "dep.samuelviana@camara.leg.br"
+   }
+  },
+  {
+   "tipoVoto": "Sim",
+   "dataRegistroVoto": "2025-09-09T20:21:09",
+   "deputado_": {
+    "id": 74856,
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/deputados/74856",
+    "nome": "Laura Carneiro",
+    "siglaPartido": "PSD",
+    "uriPartido": "https://dadosabertos.camara.leg.br/api/v2/partidos/36834",
+    "siglaUf": "RJ",
+    "idLegislatura": 57,
+    "urlFoto": "https://www.camara.leg.br/internet/deputado/bandep/74856.jpg",
+    "email": "dep.lauracarneiro@camara.leg.br"
+   }
+  },
+  {
+   "tipoVoto": "Sim",
+   "dataRegistroVoto": "2025-09-09T20:20:48",
+   "deputado_": {
+    "id": 160604,
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/deputados/160604",
+    "nome": "Pedro Uczai",
+    "siglaPartido": "PT",
+    "uriPartido": "https://dadosabertos.camara.leg.br/api/v2/partidos/36844",
+    "siglaUf": "SC",
+    "idLegislatura": 57,
+    "urlFoto": "https://www.camara.leg.br/internet/deputado/bandep/160604.jpg",
+    "email": "dep.pedrouczai@camara.leg.br"
+   }
+  },
+  {
+   "tipoVoto": "Não",
+   "dataRegistroVoto": "2025-09-09T20:15:41",
+   "deputado_": {
+    "id": 204416,
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/deputados/204416",
+    "nome": "Sanderson",
+    "siglaPartido": "PL",
+    "uriPartido": "https://dadosabertos.camara.leg.br/api/v2/partidos/37906",
+    "siglaUf": "RS",
+    "idLegislatura": 57,
+    "urlFoto": "https://www.camara.leg.br/internet/deputado/bandep/204416.jpg",
+    "email": "dep.sanderson@camara.leg.br"
+   }
+  },
+  {
+   "tipoVoto": "Artigo 17",
+   "dataRegistroVoto": "2025-09-09T20:12:08",
+   "deputado_": {
+    "id": 160674,
+    "uri": "https://dadosabertos.camara.leg.br/api/v2/deputados/160674",
+    "nome": "Hugo Motta",
+    "siglaPartido": "REPUBLICANOS",
+    "uriPartido": "https://dadosabertos.camara.leg.br/api/v2/partidos/37908",
+    "siglaUf": "PB",
+    "idLegislatura": 57,
+    "urlFoto": "https://www.camara.leg.br/internet/deputado/bandep/160674.jpg",
+    "email": "dep.hugomotta@camara.leg.br"
+   }
+  }
+ ],
+ "links": [
+  {
+   "rel": "self",
+   "href": "https://dadosabertos.camara.leg.br/api/v2/votacoes/2481721-32/votos"
+  }
+ ]
+}

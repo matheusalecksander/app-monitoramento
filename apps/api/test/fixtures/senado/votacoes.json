@@ -1,0 +1,422 @@
+[
+  {
+    "ano": 2019,
+    "casaSessao": "SF",
+    "codigoMateria": 174386,
+    "codigoSessao": 591267,
+    "codigoSessaoLegislativa": 874,
+    "codigoSessaoVotacao": 7106,
+    "dataApresentacao": "2026-05-28",
+    "dataSessao": "2026-10-14",
+    "descricaoVotacao": "Votação nominal da Proposta de Emenda à Constituição nº 221, de 2019, em primeiro turno.",
+    "ementa": "Altera o art. 7º da Constituição Federal para reduzir a duração máxima semanal do trabalho e prever 2 (dois) dias de repouso semanal remunerado, sem qualquer redução salarial; e dá outras providências.",
+    "idProcesso": 9056435,
+    "identificacao": "PEC 221/2019",
+    "informeLegislativo": {
+      "casaColegiado": "SF",
+      "casaEnteAdm": "SF",
+      "codigoColegiado": 1998,
+      "data": "2026-10-14",
+      "id": 2319636,
+      "idEnteAdm": 13594,
+      "idEvento": 11392905,
+      "nomeColegiado": "Plenário do Senado Federal",
+      "nomeEnteAdm": "Secretaria de Atas e Diários",
+      "numeroAutuacao": 1,
+      "siglaColegiado": "PLEN",
+      "siglaEnteAdm": "SEADI",
+      "texto": "(Sessão Deliberativa Ordinária - semipresencial - de 14 de outubro de 2026) \nQuinta e última sessão de discussão da matéria encerrada em 1º turno. \nCalendário especial aprovado para a matéria (Requerimento nº 706/2026). \nEmenda nº 37 encaminhada à publicação.  \nParecer nº 207/2026-Plen/SF proferido pelo Senador Omar Aziz e encaminhado à publicação (contrário à emenda nº 37). \nDestaque retirado pelo autor (Requerimento nº 710/2026 encaminhado à publicação). \nProposta aprovada em 1º turno (Sim: 75; Não: 1; Presidente: 1; Total: 77). \nDiscussão da matéria encerrada em 2º turno. \nProposta aprovada em 2º turno (Sim: 75; Não: 1; Presidente: 1; Total: 77). \nSessão solene do Congresso Nacional será convocada para a promulgação da Emenda à Constituição.  "
+    },
+    "numero": "221",
+    "numeroSessao": 134,
+    "resultadoVotacao": "A",
+    "sequencialSessao": 1,
+    "sequencialVotacao": 4420,
+    "sigla": "PEC",
+    "siglaTipoSessao": "DOR",
+    "totalVotosAbstencao": null,
+    "totalVotosNao": null,
+    "totalVotosSim": null,
+    "votacaoSecreta": "N",
+    "votos": [
+      {
+        "codigoParlamentar": 5672,
+        "descricaoVotoParlamentar": null,
+        "nomeParlamentar": "Alan Rick",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "REPUBLICANOS",
+        "siglaUFParlamentar": "AC",
+        "siglaVotoParlamentar": "Sim"
+      },
+      {
+        "codigoParlamentar": 5973,
+        "descricaoVotoParlamentar": null,
+        "nomeParlamentar": "Cid Gomes",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "PSB",
+        "siglaUFParlamentar": "CE",
+        "siglaVotoParlamentar": "Sim"
+      },
+      {
+        "codigoParlamentar": 739,
+        "descricaoVotoParlamentar": "Presente – Não registrou voto",
+        "nomeParlamentar": "Ciro Nogueira",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "PP",
+        "siglaUFParlamentar": "PI",
+        "siglaVotoParlamentar": "P-NRV"
+      },
+      {
+        "codigoParlamentar": 3830,
+        "descricaoVotoParlamentar": null,
+        "nomeParlamentar": "Davi Alcolumbre",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "UNIÃO",
+        "siglaUFParlamentar": "AP",
+        "siglaVotoParlamentar": "Presidente (art. 51 RISF)"
+      },
+      {
+        "codigoParlamentar": 6341,
+        "descricaoVotoParlamentar": null,
+        "nomeParlamentar": "Hamilton Mourão",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "REPUBLICANOS",
+        "siglaUFParlamentar": "RS",
+        "siglaVotoParlamentar": "Não"
+      },
+      {
+        "codigoParlamentar": 285,
+        "descricaoVotoParlamentar": "Atividade parlamentar",
+        "nomeParlamentar": "Marcio Bittar",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "PL",
+        "siglaUFParlamentar": "AC",
+        "siglaVotoParlamentar": "AP"
+      },
+      {
+        "codigoParlamentar": 4694,
+        "descricaoVotoParlamentar": "Licença saúde",
+        "nomeParlamentar": "Rogerio Marinho",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "PL",
+        "siglaUFParlamentar": "RN",
+        "siglaVotoParlamentar": "LS"
+      }
+    ]
+  },
+  {
+    "ano": 2019,
+    "casaSessao": "SF",
+    "codigoMateria": 174386,
+    "codigoSessao": 591267,
+    "codigoSessaoLegislativa": 874,
+    "codigoSessaoVotacao": 7107,
+    "dataApresentacao": "2026-05-28",
+    "dataSessao": "2026-10-14",
+    "descricaoVotacao": "Votação nominal da Proposta de Emenda à Constituição nº 221, de 2019, em segundo turno.",
+    "ementa": "Altera o art. 7º da Constituição Federal para reduzir a duração máxima semanal do trabalho e prever 2 (dois) dias de repouso semanal remunerado, sem qualquer redução salarial; e dá outras providências.",
+    "idProcesso": 9056435,
+    "identificacao": "PEC 221/2019",
+    "informeLegislativo": {
+      "casaColegiado": "SF",
+      "casaEnteAdm": "SF",
+      "codigoColegiado": 1998,
+      "data": "2026-10-14",
+      "id": 2319636,
+      "idEnteAdm": 13594,
+      "idEvento": 11392905,
+      "nomeColegiado": "Plenário do Senado Federal",
+      "nomeEnteAdm": "Secretaria de Atas e Diários",
+      "numeroAutuacao": 1,
+      "siglaColegiado": "PLEN",
+      "siglaEnteAdm": "SEADI",
+      "texto": "(Sessão Deliberativa Ordinária - semipresencial - de 14 de outubro de 2026) \nQuinta e última sessão de discussão da matéria encerrada em 1º turno. \nCalendário especial aprovado para a matéria (Requerimento nº 706/2026). \nEmenda nº 37 encaminhada à publicação.  \nParecer nº 207/2026-Plen/SF proferido pelo Senador Omar Aziz e encaminhado à publicação (contrário à emenda nº 37). \nDestaque retirado pelo autor (Requerimento nº 710/2026 encaminhado à publicação). \nProposta aprovada em 1º turno (Sim: 75; Não: 1; Presidente: 1; Total: 77). \nDiscussão da matéria encerrada em 2º turno. \nProposta aprovada em 2º turno (Sim: 75; Não: 1; Presidente: 1; Total: 77). \nSessão solene do Congresso Nacional será convocada para a promulgação da Emenda à Constituição.  "
+    },
+    "numero": "221",
+    "numeroSessao": 134,
+    "resultadoVotacao": "A",
+    "sequencialSessao": 2,
+    "sequencialVotacao": 4421,
+    "sigla": "PEC",
+    "siglaTipoSessao": "DOR",
+    "totalVotosAbstencao": null,
+    "totalVotosNao": null,
+    "totalVotosSim": null,
+    "votacaoSecreta": "N",
+    "votos": [
+      {
+        "codigoParlamentar": 5672,
+        "descricaoVotoParlamentar": null,
+        "nomeParlamentar": "Alan Rick",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "REPUBLICANOS",
+        "siglaUFParlamentar": "AC",
+        "siglaVotoParlamentar": "Sim"
+      },
+      {
+        "codigoParlamentar": 5973,
+        "descricaoVotoParlamentar": null,
+        "nomeParlamentar": "Cid Gomes",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "PSB",
+        "siglaUFParlamentar": "CE",
+        "siglaVotoParlamentar": "Sim"
+      },
+      {
+        "codigoParlamentar": 739,
+        "descricaoVotoParlamentar": null,
+        "nomeParlamentar": "Ciro Nogueira",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "PP",
+        "siglaUFParlamentar": "PI",
+        "siglaVotoParlamentar": "Sim"
+      },
+      {
+        "codigoParlamentar": 3830,
+        "descricaoVotoParlamentar": null,
+        "nomeParlamentar": "Davi Alcolumbre",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "UNIÃO",
+        "siglaUFParlamentar": "AP",
+        "siglaVotoParlamentar": "Presidente (art. 51 RISF)"
+      },
+      {
+        "codigoParlamentar": 6341,
+        "descricaoVotoParlamentar": null,
+        "nomeParlamentar": "Hamilton Mourão",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "REPUBLICANOS",
+        "siglaUFParlamentar": "RS",
+        "siglaVotoParlamentar": "Não"
+      },
+      {
+        "codigoParlamentar": 285,
+        "descricaoVotoParlamentar": "Atividade parlamentar",
+        "nomeParlamentar": "Marcio Bittar",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "PL",
+        "siglaUFParlamentar": "AC",
+        "siglaVotoParlamentar": "AP"
+      },
+      {
+        "codigoParlamentar": 4694,
+        "descricaoVotoParlamentar": "Licença saúde",
+        "nomeParlamentar": "Rogerio Marinho",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "PL",
+        "siglaUFParlamentar": "RN",
+        "siglaVotoParlamentar": "LS"
+      }
+    ]
+  },
+  {
+    "ano": 2026,
+    "casaSessao": "SF",
+    "codigoMateria": 175969,
+    "codigoSessao": 591273,
+    "codigoSessaoLegislativa": 874,
+    "codigoSessaoVotacao": 7108,
+    "dataApresentacao": "2026-10-14",
+    "dataSessao": "2026-10-15",
+    "descricaoVotacao": "Votação nominal do Projeto de Lei Complementar nº 186, de 2026, nos termos do parecer.",
+    "ementa": "Altera a Lei Complementar nº 123, de 14 de dezembro de 2006, para atualizar o limite de receita bruta anual e o número de empregados do Microempreendedor Individual (MEI), conceder remissão de créditos de titularidade da União de sua responsabilidade e dispor sobre a aplicação da medida.",
+    "idProcesso": 9114338,
+    "identificacao": "PLP 186/2026",
+    "informeLegislativo": {
+      "casaColegiado": "SF",
+      "casaEnteAdm": "SF",
+      "codigoColegiado": 1998,
+      "data": "2026-10-15",
+      "id": 2319848,
+      "idEnteAdm": 13594,
+      "idEvento": 11393353,
+      "nomeColegiado": "Plenário do Senado Federal",
+      "nomeEnteAdm": "Secretaria de Atas e Diários",
+      "numeroAutuacao": 1,
+      "siglaColegiado": "PLEN",
+      "siglaEnteAdm": "SEADI",
+      "texto": "(Sessão Deliberativa Ordinária - semipresencial - de 15 de outubro de 2026)  \nUrgência aprovada para a matéria (Requerimento nº 715/2026 encaminhado à publicação). \nEmenda nº 1-Plen encaminhada à publicação. \nParecer nº 208/2026-Plen/SF apresentado pelo Senador Carlos Fávaro e encaminhado à publicação (favorável ao projeto, com a Emenda nº 2, de redação, que apresenta, e contrário à Emenda nº 1). \nDiscussão da matéria encerrada. \nProjeto aprovado com a Emenda nº 2, de redação (Sim: 78; Presidente: 1; Total: 79). \nParecer nº 209/2026-Plen/SF, da Comissão Diretora, com a redação final, encaminhado à publicação. \nRedação final aprovada. \nA matéria vai à sanção. \nA Câmara dos Deputados será comunicada. "
+    },
+    "numero": "186",
+    "numeroSessao": 135,
+    "resultadoVotacao": "A",
+    "sequencialSessao": 1,
+    "sequencialVotacao": 4422,
+    "sigla": "PLP",
+    "siglaTipoSessao": "DOR",
+    "totalVotosAbstencao": null,
+    "totalVotosNao": null,
+    "totalVotosSim": null,
+    "votacaoSecreta": "N",
+    "votos": [
+      {
+        "codigoParlamentar": 5672,
+        "descricaoVotoParlamentar": null,
+        "nomeParlamentar": "Alan Rick",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "REPUBLICANOS",
+        "siglaUFParlamentar": "AC",
+        "siglaVotoParlamentar": "Sim"
+      },
+      {
+        "codigoParlamentar": 5973,
+        "descricaoVotoParlamentar": "Não Compareceu",
+        "nomeParlamentar": "Cid Gomes",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "PSB",
+        "siglaUFParlamentar": "CE",
+        "siglaVotoParlamentar": "NCom"
+      },
+      {
+        "codigoParlamentar": 739,
+        "descricaoVotoParlamentar": null,
+        "nomeParlamentar": "Ciro Nogueira",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "PP",
+        "siglaUFParlamentar": "PI",
+        "siglaVotoParlamentar": "Sim"
+      },
+      {
+        "codigoParlamentar": 3830,
+        "descricaoVotoParlamentar": null,
+        "nomeParlamentar": "Davi Alcolumbre",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "UNIÃO",
+        "siglaUFParlamentar": "AP",
+        "siglaVotoParlamentar": "Presidente (art. 51 RISF)"
+      },
+      {
+        "codigoParlamentar": 6341,
+        "descricaoVotoParlamentar": null,
+        "nomeParlamentar": "Hamilton Mourão",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "REPUBLICANOS",
+        "siglaUFParlamentar": "RS",
+        "siglaVotoParlamentar": "Sim"
+      },
+      {
+        "codigoParlamentar": 285,
+        "descricaoVotoParlamentar": null,
+        "nomeParlamentar": "Marcio Bittar",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "PL",
+        "siglaUFParlamentar": "AC",
+        "siglaVotoParlamentar": "Sim"
+      },
+      {
+        "codigoParlamentar": 4694,
+        "descricaoVotoParlamentar": "Atividade parlamentar",
+        "nomeParlamentar": "Rogerio Marinho",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "PL",
+        "siglaUFParlamentar": "RN",
+        "siglaVotoParlamentar": "AP"
+      }
+    ]
+  },
+  {
+    "ano": 2026,
+    "casaSessao": "SF",
+    "codigoMateria": 173720,
+    "codigoSessao": 564648,
+    "codigoSessaoLegislativa": 874,
+    "codigoSessaoVotacao": 7093,
+    "dataApresentacao": "2026-04-17",
+    "dataSessao": "2026-06-10",
+    "descricaoVotacao": "Votação nominal do Ofício nº 4, de 2026 - Benedito Gonçalves (CNJ).",
+    "ementa": "Submete à apreciação do Senado Federal, nos termos do art. 103-B, inciso II e §2º, da Constituição Federal, a indicação do Senhor BENEDITO GONÇALVES, Ministro do Superior Tribunal de Justiça, para compor o Conselho Nacional de Justiça - CNJ, no cargo de Corregedor Nacional de Justiça, no biênio 2026/2028.",
+    "idProcesso": 9035771,
+    "identificacao": "OFS 4/2026",
+    "informeLegislativo": {
+      "casaColegiado": "SF",
+      "casaEnteAdm": "SF",
+      "codigoColegiado": 1998,
+      "data": "2026-06-10",
+      "id": 2290788,
+      "idEnteAdm": 13594,
+      "idEvento": 11321950,
+      "nomeColegiado": "Plenário do Senado Federal",
+      "nomeEnteAdm": "Secretaria de Atas e Diários",
+      "numeroAutuacao": 1,
+      "siglaColegiado": "PLEN",
+      "siglaEnteAdm": "SEADI",
+      "texto": "(Sessão Deliberativa Ordinária de 10 de junho de 2026)   \r\nEncerrada a discussão da matéria. \r\nAprovada a indicação, com o seguinte resultado:  \r\nSim - 53. Não - 16. Total - 69. \r\nSerá cumprida a deliberação do Plenário."
+    },
+    "numero": "4",
+    "numeroSessao": 77,
+    "resultadoVotacao": "A",
+    "sequencialSessao": 1,
+    "sequencialVotacao": 4406,
+    "sigla": "OFS",
+    "siglaTipoSessao": "DOR",
+    "totalVotosAbstencao": 0,
+    "totalVotosNao": 16,
+    "totalVotosSim": 53,
+    "votacaoSecreta": "S",
+    "votos": [
+      {
+        "codigoParlamentar": 5672,
+        "descricaoVotoParlamentar": null,
+        "nomeParlamentar": "Alan Rick",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "REPUBLICANOS",
+        "siglaUFParlamentar": "AC",
+        "siglaVotoParlamentar": "Votou"
+      },
+      {
+        "codigoParlamentar": 5973,
+        "descricaoVotoParlamentar": null,
+        "nomeParlamentar": "Cid Gomes",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "PSB",
+        "siglaUFParlamentar": "CE",
+        "siglaVotoParlamentar": "Votou"
+      },
+      {
+        "codigoParlamentar": 739,
+        "descricaoVotoParlamentar": null,
+        "nomeParlamentar": "Ciro Nogueira",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "PP",
+        "siglaUFParlamentar": "PI",
+        "siglaVotoParlamentar": "Votou"
+      },
+      {
+        "codigoParlamentar": 3830,
+        "descricaoVotoParlamentar": null,
+        "nomeParlamentar": "Davi Alcolumbre",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "UNIÃO",
+        "siglaUFParlamentar": "AP",
+        "siglaVotoParlamentar": "Votou"
+      },
+      {
+        "codigoParlamentar": 6341,
+        "descricaoVotoParlamentar": null,
+        "nomeParlamentar": "Hamilton Mourão",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "REPUBLICANOS",
+        "siglaUFParlamentar": "RS",
+        "siglaVotoParlamentar": "Votou"
+      },
+      {
+        "codigoParlamentar": 285,
+        "descricaoVotoParlamentar": null,
+        "nomeParlamentar": "Marcio Bittar",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "PL",
+        "siglaUFParlamentar": "AC",
+        "siglaVotoParlamentar": "Votou"
+      },
+      {
+        "codigoParlamentar": 4694,
+        "descricaoVotoParlamentar": null,
+        "nomeParlamentar": "Rogerio Marinho",
+        "sexoParlamentar": "M",
+        "siglaPartidoParlamentar": "PL",
+        "siglaUFParlamentar": "RN",
+        "siglaVotoParlamentar": "Votou"
+      }
+    ]
+  }
+]
