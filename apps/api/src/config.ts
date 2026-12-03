@@ -1,3 +1,5 @@
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { resolverUserAgent } from './http/user-agent.js';
 
 export interface Config {
@@ -8,7 +10,25 @@ export interface Config {
   ttl: { listas: number; perfis: number; historico: number };
   /** Limite de requisições por IP à API (`@fastify/rate-limit`). */
   rateLimit: { max: number; janelaMs: number };
+  /**
+   * Teto TOTAL de memória do cache de respostas, em MB (env `CACHE_MAX_MB`). É dividido em
+   * partes iguais entre as fontes (Câmara e Senado), cada uma com seu próprio ClienteHttp.
+   */
+  cacheMaxMb: number;
+  /**
+   * Quantos proxies confiáveis ficam na frente da API (env `TRUST_PROXY_HOPS`, padrão 1: o do
+   * Railway). O IP do usuário é lido a essa distância no fim do `X-Forwarded-For`; o que vem
+   * antes pode ser forjado pelo cliente.
+   */
+  trustProxyHops: number;
+  /**
+   * Pasta do build do front (env `WEB_DIST`, opcional; relativo = a partir do cwd). Padrão:
+   * `apps/web/dist`, achado a partir deste arquivo (vale para `src/` com tsx e `dist/` com node).
+   */
+  webDist: string;
 }
+
+const WEB_DIST_PADRAO = fileURLToPath(new URL('../../web/dist', import.meta.url));
 
 function segundos(valor: string | undefined, padrao: number): number {
   const n = Number(valor);
@@ -34,5 +54,8 @@ export function lerConfig(env: NodeJS.ProcessEnv = process.env): Config {
       max: inteiroPositivo(env.RATE_LIMIT_MAX, 120),
       janelaMs: segundos(env.RATE_LIMIT_JANELA, 60),
     },
+    cacheMaxMb: inteiroPositivo(env.CACHE_MAX_MB, 64),
+    trustProxyHops: inteiroPositivo(env.TRUST_PROXY_HOPS, 1),
+    webDist: env.WEB_DIST?.trim() ? resolve(env.WEB_DIST.trim()) : WEB_DIST_PADRAO,
   };
 }

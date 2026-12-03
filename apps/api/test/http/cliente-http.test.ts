@@ -211,4 +211,39 @@ describe('ClienteHttp', () => {
     await cliente.getJson('https://outro.test/a?pagina=2');
     expect(fetchImpl.mock.calls[0]![0]).toBe('https://outro.test/a?pagina=2');
   });
+
+  describe('teto de memória do cache', () => {
+    const corpo = (n: number) => ({ texto: 'x'.repeat(n) });
+
+    it('descarta as entradas mais antigas quando o total passa de maxBytesCache', async () => {
+      const fetchImpl = vi.fn(async () => json(corpo(400)));
+      const { cliente } = criar(fetchImpl as unknown as typeof fetch, { maxBytesCache: 1000 });
+      await cliente.getJson('/a');
+      await cliente.getJson('/b');
+      await cliente.getJson('/c'); // ~420 bytes cada: a mais antiga (/a) sai
+      expect(fetchImpl).toHaveBeenCalledTimes(3);
+      await cliente.getJson('/c');
+      await cliente.getJson('/b');
+      expect(fetchImpl).toHaveBeenCalledTimes(3);
+      await cliente.getJson('/a');
+      expect(fetchImpl).toHaveBeenCalledTimes(4);
+    });
+
+    it('não guarda resposta maior que o teto, mas a requisição funciona', async () => {
+      const fetchImpl = vi.fn(async () => json(corpo(2000)));
+      const { cliente } = criar(fetchImpl as unknown as typeof fetch, { maxBytesCache: 1000 });
+      await expect(cliente.getJson('/grande')).resolves.toEqual(corpo(2000));
+      await expect(cliente.getJson('/grande')).resolves.toEqual(corpo(2000));
+      expect(fetchImpl).toHaveBeenCalledTimes(2);
+    });
+
+    it('conta o tamanho de respostas em texto', async () => {
+      const fetchImpl = vi.fn(async () => new Response('y'.repeat(600)));
+      const { cliente } = criar(fetchImpl as unknown as typeof fetch, { maxBytesCache: 1000 });
+      await cliente.getTexto('/a');
+      await cliente.getTexto('/b');
+      await cliente.getTexto('/a');
+      expect(fetchImpl).toHaveBeenCalledTimes(3);
+    });
+  });
 });
