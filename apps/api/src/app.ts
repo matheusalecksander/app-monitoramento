@@ -19,8 +19,12 @@ export interface OpcoesApp {
   agora?: () => Date;
 }
 
+const MB = 1024 * 1024;
+
 function criarClientesReais(config: Config): Clientes {
-  const httpOpcoes = { userAgent: config.userAgent };
+  // Há uma instância de ClienteHttp por fonte: o orçamento total de cache é dividido entre elas.
+  const maxBytesCache = Math.max(1, Math.floor((config.cacheMaxMb * MB) / 2));
+  const httpOpcoes = { userAgent: config.userAgent, maxBytesCache };
   return {
     camara: new ClienteCamara({ ttl: config.ttl, httpOpcoes }),
     senado: criarClienteSenadoHttp({ ttl: config.ttl, httpOpcoes }),
@@ -34,7 +38,13 @@ const erroPadrao = (codigo: string, mensagem: string) => ({
 export async function criarApp(opcoes: OpcoesApp = {}): Promise<FastifyInstance> {
   const config = opcoes.config ?? lerConfig();
   const agora = opcoes.agora ?? (() => new Date());
-  const app = Fastify({ logger: opcoes.logger ?? false });
+  const app = Fastify({
+    logger: opcoes.logger ?? false,
+    // A API roda atrás do proxy do Railway: sem isso `req.ip` seria sempre o do proxy e o rate
+    // limit trataria todos os usuários como um só. Confia só nos saltos configurados, para o
+    // cliente não driblar o limite forjando IPs no início do `X-Forwarded-For`.
+    trustProxy: (_endereco, salto) => salto < config.trustProxyHops,
+  });
   await app.register(cors, { origin: true });
   await app.register(rateLimit, {
     max: config.rateLimit.max,

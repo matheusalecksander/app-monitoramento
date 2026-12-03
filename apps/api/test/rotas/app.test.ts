@@ -18,6 +18,46 @@ describe('rate limit', () => {
     expect((await app.inject({ method: 'GET', url: '/api/health' })).statusCode).toBe(200);
     await app.close();
   });
+
+  it('atrás do proxy, limita cada IP de origem (x-forwarded-for) separadamente', async () => {
+    const { clientes } = clientesFalsos({
+      listarDeputados: vi.fn(async () => [parlamentar('camara', '1', 'Ana')]),
+    });
+    const config = { ...lerConfig({}), rateLimit: { max: 2, janelaMs: 60_000 } };
+    const app = await appDeTeste(clientes, config);
+    const consultar = (ip: string) =>
+      app.inject({
+        method: 'GET',
+        url: '/api/parlamentares?casa=camara',
+        headers: { 'x-forwarded-for': ip },
+      });
+    expect((await consultar('203.0.113.1')).statusCode).toBe(200);
+    expect((await consultar('203.0.113.1')).statusCode).toBe(200);
+    const bloqueada = await consultar('203.0.113.1');
+    expect(bloqueada.statusCode).toBe(429);
+    expect(bloqueada.json().erro).toMatchObject({ codigo: 'limite_excedido' });
+    expect((await consultar('203.0.113.2')).statusCode).toBe(200);
+    await app.close();
+  });
+
+  it('ignora IPs forjados pelo cliente à esquerda do x-forwarded-for', async () => {
+    const { clientes } = clientesFalsos({
+      listarDeputados: vi.fn(async () => [parlamentar('camara', '1', 'Ana')]),
+    });
+    const config = { ...lerConfig({}), rateLimit: { max: 2, janelaMs: 60_000 } };
+    const app = await appDeTeste(clientes, config);
+    // O cliente manda um IP falso diferente a cada vez; o proxy anexa o IP real no fim.
+    const consultar = (falso: string) =>
+      app.inject({
+        method: 'GET',
+        url: '/api/parlamentares?casa=camara',
+        headers: { 'x-forwarded-for': `${falso}, 203.0.113.1` },
+      });
+    expect((await consultar('198.51.100.1')).statusCode).toBe(200);
+    expect((await consultar('198.51.100.2')).statusCode).toBe(200);
+    expect((await consultar('198.51.100.3')).statusCode).toBe(429);
+    await app.close();
+  });
 });
 
 describe('CORS', () => {

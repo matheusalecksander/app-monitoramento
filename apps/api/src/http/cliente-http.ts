@@ -16,6 +16,11 @@ export interface OpcoesClienteHttp {
   /** TTL padrão do cache em ms. */
   ttlPadraoMs?: number;
   maxEntradasCache?: number;
+  /**
+   * Teto aproximado, em bytes, do cache desta instância (padrão 32 MiB). Ao estourar, as
+   * entradas menos usadas saem; resposta maior que o teto não é guardada.
+   */
+  maxBytesCache?: number;
   headersPadrao?: Record<string, string>;
   /** Injetáveis para teste. */
   fetchImpl?: typeof fetch;
@@ -29,7 +34,15 @@ export interface OpcoesRequisicao {
   headers?: Record<string, string>;
 }
 
+const BYTES_CACHE_PADRAO = 32 * 1024 * 1024;
+
 const dormirPadrao = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+/** Tamanho aproximado (>= 1) do valor em cache: texto bruto ou JSON serializado. */
+function tamanhoAproximado(valor: unknown): number {
+  const texto = typeof valor === 'string' ? valor : (JSON.stringify(valor) ?? '');
+  return Math.max(1, texto.length);
+}
 
 export class ClienteHttp {
   readonly fonte: string;
@@ -43,7 +56,7 @@ export class ClienteHttp {
   private readonly fetchImpl: typeof fetch;
   private readonly dormir: (ms: number) => Promise<void>;
   private readonly semaforo: Semaforo;
-  private readonly cache: LRUCache<string, { valor: unknown }>;
+  private readonly cache: LRUCache<string, { valor: unknown; bytes: number }>;
   private readonly emVoo = new Map<string, Promise<unknown>>();
 
   constructor(o: OpcoesClienteHttp) {
@@ -60,7 +73,11 @@ export class ClienteHttp {
     this.fetchImpl = o.fetchImpl ?? ((...a) => fetch(...a));
     this.dormir = o.dormir ?? dormirPadrao;
     this.semaforo = new Semaforo(o.maxConcorrencia ?? 5);
-    this.cache = new LRUCache({ max: o.maxEntradasCache ?? 500 });
+    this.cache = new LRUCache({
+      max: o.maxEntradasCache ?? 500,
+      maxSize: Math.max(1, Math.floor(o.maxBytesCache ?? BYTES_CACHE_PADRAO)),
+      sizeCalculation: (entrada) => entrada.bytes,
+    });
   }
 
   /** Monta a URL final. Aceita caminho relativo à base ou URL absoluta (ex.: link rel=next). */
@@ -106,7 +123,7 @@ export class ClienteHttp {
     }
 
     const promessa = this.comRepeticao(url, opcoes.headers, formato).then((valor) => {
-      if (ttl > 0) this.cache.set(chave, { valor }, { ttl });
+      if (ttl > 0) this.cache.set(chave, { valor, bytes: tamanhoAproximado(valor) }, { ttl });
       return valor as T;
     });
     if (ttl > 0) {
