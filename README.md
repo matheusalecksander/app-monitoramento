@@ -54,9 +54,29 @@ apps/
     src/rotas/               uma rota por recurso (parlamentares, votacoes, agenda, proposicoes) + validação Zod
     src/servicos/            junção das Casas, enriquecimento e presença da Câmara (testáveis, clientes injetados)
     test/                    testes Vitest; test/fixtures com respostas reais enxutas; test/rotas usa fastify.inject
-  web/   React + Vite + Tailwind + React Router + TanStack Query (base pronta: tema, API, layout, componentes,
-         Início e Glossário; as demais páginas são placeholders). Guia em apps/web/README.md
+  web/   React + Vite + Tailwind + React Router + TanStack Query: Início, Parlamentar, Votações (lista e
+         detalhe), Agenda, Proposições (lista e detalhe) e Glossário. Guia em apps/web/README.md
 ```
+
+## Deploy (Railway)
+
+O deploy é uma imagem Docker só, com a API servindo o front. O Railway builda o `Dockerfile` a cada push no
+`main` (config em `railway.json`, com healthcheck em `/api/health`); não há CI.
+
+1. No Railway: **New Project → Deploy from GitHub repo** e escolha este repositório.
+2. Variáveis: nenhuma é obrigatória (`PORT` é injetada pelo Railway). Ajuste, se quiser, `CACHE_MAX_MB` ao
+   limite de memória do plano, `RATE_LIMIT_*` e `TRUST_PROXY_HOPS` (veja a tabela acima).
+3. Em **Settings → Networking**, gere um domínio público (ou ligue um domínio próprio).
+
+Para testar a imagem localmente:
+
+```bash
+docker build -t monitor-congresso .
+docker run --rm -p 3333:8080 -e PORT=8080 monitor-congresso   # http://localhost:3333
+```
+
+Se o rate limit parecer tratar todos os usuários como um só (ou o IP nos logs não for o de quem acessa), o
+número de proxies na frente da API mudou: ajuste `TRUST_PROXY_HOPS`.
 
 ## API do BFF (`/api`)
 
@@ -239,6 +259,5 @@ trocados por `https`. O Senado não tem ementa detalhada (`ementaDetalhada` é `
 
 ## Pendências
 
-- Front: faltam as páginas Parlamentar, Votações (lista e detalhe), Agenda e Proposições (lista e detalhe); hoje são placeholders em `apps/web/src/paginas/`.
 - `/api/proposicoes` tem `limite`, mas sem paginação: a Câmara ainda é lida inteira (só a resposta é cortada).
 - Presença da Câmara não desconta licenças nem afastamentos.
