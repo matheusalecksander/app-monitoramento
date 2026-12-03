@@ -30,7 +30,7 @@ Fora do escopo do MVP: resumo de proposições por IA, login, notificações pus
 
 ## 4. APIs externas
 
-Importante para quem for implementar: antes de codar cada cliente, abra a documentação Swagger e confirme os caminhos e campos. Os endpoints do Senado, em especial, passaram por migrações. Se algum caminho deste PRD não responder, consulte a documentação e adapte, registrando a mudança no README.
+Importante para quem for implementar: antes de codar cada cliente, abra a documentação Swagger e confirme os caminhos e campos. Os endpoints do Senado, em especial, passaram por migrações. Se algum caminho deste PRD não responder, consulte a documentação e adapte, registrando a mudança em `docs/fontes.md`.
 
 ### 4.1 Câmara dos Deputados
 
@@ -136,7 +136,7 @@ Componentes: skeleton de carregamento, estado vazio com explicação, erro amig�
 - BFF abaixo de 1 s com cache quente.
 - Logs estruturados com pino (logger do Fastify).
 - `.env`: `PORT`, `CACHE_TTL_*`, `VITE_API_URL`.
-- Scripts: `dev` (front e back juntos), `build`, `test`, `lint`. README com instruções e decisões sobre endpoints do Senado.
+- Scripts: `dev` (front e back juntos), `build`, `test`, `lint`. README com instruções de uso e deploy; decisões sobre endpoints das fontes em `docs/fontes.md`.
 
 ## 9. Critérios de aceite
 

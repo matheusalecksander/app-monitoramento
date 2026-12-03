@@ -4,7 +4,7 @@
  * Os tipos de domínio (Parlamentar, Votacao, Evento...) vêm direto de
  * `apps/api/src/dominio/tipos.ts` por `import type` (alias `@dominio`): são só tipos, somem no build
  * e não puxam código do servidor, então não há cópia para ficar desatualizada. O que é específico das
- * respostas HTTP (envelopes, avisos, detalhe) fica aqui, espelhando `README.md` e `apps/api/src/servicos`.
+ * respostas HTTP (envelopes, avisos, detalhe) fica aqui, espelhando `docs/api.md` e `apps/api/src/servicos`.
  */
 import type { Casa, Evento, OrientacaoVoto, Votacao, Voto } from '@dominio';
 
