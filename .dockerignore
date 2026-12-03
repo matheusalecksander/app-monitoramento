@@ -1,0 +1,15 @@
+node_modules
+**/node_modules
+**/dist
+coverage
+.git
+.env*
+!.env.example
+design/
+docs/
+.vscode
+.idea
+.DS_Store
+*.swp
+*.tsbuildinfo
+.vite
