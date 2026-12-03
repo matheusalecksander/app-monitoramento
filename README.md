@@ -17,23 +17,27 @@ Outros scripts (na raiz): `pnpm build`, `pnpm test`, `pnpm lint`, `pnpm typechec
 O gate de qualidade é `pnpm lint`, `pnpm typecheck`, `pnpm test` e `pnpm build` (tudo junto: `pnpm check`).
 O `typecheck` cobre `src` e `test` de cada app.
 
+Em produção, a própria API serve o build do front (`apps/web/dist`) no mesmo serviço e domínio; `/api` segue
+sendo a API.
+
 Em desenvolvimento, o Vite encaminha `/api` para a API (`PORT`). Deixe `VITE_API_URL` vazio nesse caso;
 preencha só se a API estiver em outro endereço.
 
 ### Variáveis de ambiente (`.env`)
 
-| Variável              | Padrão  | Descrição                                                                                                                                         |
-| --------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `PORT`                | 3333    | Porta da API                                                                                                                                      |
-| `CACHE_TTL_LISTAS`    | 600     | TTL do cache de listas, em segundos (10 min)                                                                                                      |
-| `CACHE_TTL_PERFIS`    | 3600    | TTL de perfis e detalhes (1 h)                                                                                                                    |
-| `CACHE_TTL_HISTORICO` | 86400   | TTL de dados históricos (24 h)                                                                                                                    |
-| `CACHE_MAX_MB`        | 64      | Teto TOTAL de memória do cache de respostas, em MB; dividido igualmente entre Câmara e Senado (32 MB cada)                                        |
-| `RATE_LIMIT_MAX`      | 120     | Máximo de requisições por IP na janela do rate limit                                                                                              |
-| `RATE_LIMIT_JANELA`   | 60      | Janela do rate limit, em segundos                                                                                                                 |
-| `TRUST_PROXY_HOPS`    | 1       | Proxies confiáveis na frente da API (1 = o do Railway); o IP do usuário, usado no rate limit, é lido a essa distância no fim do `X-Forwarded-For` |
-| `USER_AGENT`          | (vazio) | User-Agent das APIs externas (opcional; padrão `MonitorDoCongresso/0.1 (+https://github.com/matheusalecksander/app-monitoramento)`)               |
-| `VITE_API_URL`        | (vazio) | URL base da API usada pelo front                                                                                                                  |
+| Variável              | Padrão  | Descrição                                                                                                                                             |
+| --------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PORT`                | 3333    | Porta da API                                                                                                                                          |
+| `CACHE_TTL_LISTAS`    | 600     | TTL do cache de listas, em segundos (10 min)                                                                                                          |
+| `CACHE_TTL_PERFIS`    | 3600    | TTL de perfis e detalhes (1 h)                                                                                                                        |
+| `CACHE_TTL_HISTORICO` | 86400   | TTL de dados históricos (24 h)                                                                                                                        |
+| `CACHE_MAX_MB`        | 64      | Teto TOTAL de memória do cache de respostas, em MB; dividido igualmente entre Câmara e Senado (32 MB cada)                                            |
+| `RATE_LIMIT_MAX`      | 120     | Máximo de requisições por IP na janela do rate limit                                                                                                  |
+| `RATE_LIMIT_JANELA`   | 60      | Janela do rate limit, em segundos                                                                                                                     |
+| `TRUST_PROXY_HOPS`    | 1       | Proxies confiáveis na frente da API (1 = o do Railway); o IP do usuário, usado no rate limit, é lido a essa distância no fim do `X-Forwarded-For`     |
+| `USER_AGENT`          | (vazio) | User-Agent das APIs externas (opcional; padrão `MonitorDoCongresso/0.1 (+https://github.com/matheusalecksander/app-monitoramento)`)                   |
+| `WEB_DIST`            | (vazio) | Pasta do build do front servida pela API; padrão `apps/web/dist` (relativo = a partir do cwd). Sem a pasta ou sem `index.html`, a API serve só `/api` |
+| `VITE_API_URL`        | (vazio) | URL base da API usada pelo front                                                                                                                      |
 
 ## Estrutura
 
@@ -45,7 +49,8 @@ apps/
     src/clients/camara/      cliente da Câmara, DTOs e normalizadores
     src/clients/senado/      cliente do Senado (transporte injetado), DTOs, normalizadores, presença;
                              http.ts liga o transporte ao ClienteHttp (criarClienteSenadoHttp)
-    src/app.ts               app Fastify (CORS, rate limit, tratamento de erros, registro das rotas)
+    src/app.ts               app Fastify (CORS, rate limit, tratamento de erros, registro das rotas e,
+                             se houver build do front, arquivos estáticos + fallback de SPA)
     src/rotas/               uma rota por recurso (parlamentares, votacoes, agenda, proposicoes) + validação Zod
     src/servicos/            junção das Casas, enriquecimento e presença da Câmara (testáveis, clientes injetados)
     test/                    testes Vitest; test/fixtures com respostas reais enxutas; test/rotas usa fastify.inject

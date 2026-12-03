@@ -1,3 +1,5 @@
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { resolverUserAgent } from './http/user-agent.js';
 
 export interface Config {
@@ -19,7 +21,14 @@ export interface Config {
    * antes pode ser forjado pelo cliente.
    */
   trustProxyHops: number;
+  /**
+   * Pasta do build do front (env `WEB_DIST`, opcional; relativo = a partir do cwd). Padrão:
+   * `apps/web/dist`, achado a partir deste arquivo (vale para `src/` com tsx e `dist/` com node).
+   */
+  webDist: string;
 }
+
+const WEB_DIST_PADRAO = fileURLToPath(new URL('../../web/dist', import.meta.url));
 
 function segundos(valor: string | undefined, padrao: number): number {
   const n = Number(valor);
@@ -47,5 +56,6 @@ export function lerConfig(env: NodeJS.ProcessEnv = process.env): Config {
     },
     cacheMaxMb: inteiroPositivo(env.CACHE_MAX_MB, 64),
     trustProxyHops: inteiroPositivo(env.TRUST_PROXY_HOPS, 1),
+    webDist: env.WEB_DIST?.trim() ? resolve(env.WEB_DIST.trim()) : WEB_DIST_PADRAO,
   };
 }

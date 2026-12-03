@@ -1,3 +1,5 @@
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { lerConfig } from '../src/config.js';
 import { USER_AGENT_PADRAO } from '../src/http/user-agent.js';
@@ -12,6 +14,7 @@ describe('lerConfig', () => {
       rateLimit: { max: 120, janelaMs: 60_000 },
       cacheMaxMb: 64,
       trustProxyHops: 1,
+      webDist: fileURLToPath(new URL('../../web/dist', import.meta.url)),
     });
   });
 
@@ -39,5 +42,11 @@ describe('lerConfig', () => {
     for (const ruim of ['abc', '0', '-1', '1.5', '']) {
       expect(lerConfig({ TRUST_PROXY_HOPS: ruim }).trustProxyHops).toBe(1);
     }
+  });
+
+  it('lê WEB_DIST (relativo resolvido a partir do cwd) e ignora valor vazio', () => {
+    expect(lerConfig({ WEB_DIST: '/srv/web' }).webDist).toBe('/srv/web');
+    expect(lerConfig({ WEB_DIST: 'build/web' }).webDist).toBe(resolve('build/web'));
+    expect(lerConfig({ WEB_DIST: ' ' }).webDist).toBe(lerConfig({}).webDist);
   });
 });
