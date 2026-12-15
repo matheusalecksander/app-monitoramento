@@ -180,14 +180,20 @@ export function PlenarioVazio({ cadeiras }: { cadeiras: number }) {
 function Totais({ titulo, sim, nao }: { titulo?: string; sim: number; nao: number }) {
   return (
     <div className="text-center">
-      {titulo && <p className="numero text-corpo md:text-2xl">{titulo}</p>}
-      <dl className="flex items-end justify-center gap-4 md:gap-10">
+      {titulo && (
+        <p className="numero text-[clamp(0.6875rem,3cqw,1.5rem)] leading-tight">{titulo}</p>
+      )}
+      <dl className="flex items-end justify-center gap-[clamp(1rem,3.5cqw,2.5rem)]">
         <div>
-          <dd className="numero text-2xl leading-none text-voto-sim md:text-6xl">{sim}</dd>
+          <dd className="numero text-[clamp(1.25rem,5.5cqw,3.75rem)] leading-none text-voto-sim">
+            {sim}
+          </dd>
           <dt className="mt-1 text-mini text-text-muted md:text-corpo">a favor</dt>
         </div>
         <div>
-          <dd className="numero text-2xl leading-none text-voto-nao md:text-6xl">{nao}</dd>
+          <dd className="numero text-[clamp(1.25rem,5.5cqw,3.75rem)] leading-none text-voto-nao">
+            {nao}
+          </dd>
           <dt className="mt-1 text-mini text-text-muted md:text-corpo">contra</dt>
         </div>
       </dl>
@@ -271,7 +277,7 @@ export function PlenarioDaVotacao({ placar, votos, porPartido = false }: Props) 
         className={classeMoldura}
         onPointerLeave={(e) => e.pointerType === 'mouse' && setAtivo(null)}
       >
-        <div className="relative">
+        <div className="@container relative">
           <svg
             viewBox={viewBox}
             aria-hidden="true"

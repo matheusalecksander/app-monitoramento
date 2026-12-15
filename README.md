@@ -34,7 +34,7 @@ preencha só se a API estiver em outro endereço.
 | `CACHE_MAX_MB`        | 64      | Teto TOTAL de memória do cache de respostas, em MB; dividido igualmente entre Câmara e Senado (32 MB cada)                                            |
 | `RATE_LIMIT_MAX`      | 120     | Máximo de requisições por IP na janela do rate limit                                                                                                  |
 | `RATE_LIMIT_JANELA`   | 60      | Janela do rate limit, em segundos                                                                                                                     |
-| `TRUST_PROXY_HOPS`    | 1       | Proxies confiáveis na frente da API (1 = o do Railway); o IP do usuário, usado no rate limit, é lido a essa distância no fim do `X-Forwarded-For`     |
+| `TRUST_PROXY_HOPS`    | 1       | Proxies confiáveis na frente da API (use 2 no Railway); o IP do usuário, usado no rate limit, é lido a essa distância no fim do `X-Forwarded-For`     |
 | `USER_AGENT`          | (vazio) | User-Agent das APIs externas (opcional; padrão `MonitorDoCongresso/0.1 (+https://github.com/matheusalecksander/app-monitoramento)`)                   |
 | `WEB_DIST`            | (vazio) | Pasta do build do front servida pela API; padrão `apps/web/dist` (relativo = a partir do cwd). Sem a pasta ou sem `index.html`, a API serve só `/api` |
 | `VITE_API_URL`        | (vazio) | URL base da API usada pelo front                                                                                                                      |
@@ -64,9 +64,12 @@ O deploy é uma imagem Docker só, com a API servindo o front. O Railway builda 
 `main` (config em `railway.json`, com healthcheck em `/api/health`); não há CI.
 
 1. No Railway: **New Project → Deploy from GitHub repo** e escolha este repositório.
-2. Variáveis: nenhuma é obrigatória (`PORT` é injetada pelo Railway). Ajuste, se quiser, `CACHE_MAX_MB` ao
-   limite de memória do plano, `RATE_LIMIT_*` e `TRUST_PROXY_HOPS` (veja a tabela acima).
-3. Em **Settings → Networking**, gere um domínio público (ou ligue um domínio próprio).
+   Se ele criar um serviço para o front, apague-o: a API já serve o site.
+2. Variáveis: defina `TRUST_PROXY_HOPS=2`. Sem isso, o rate limit conta os proxies do Railway em vez dos
+   visitantes. `PORT` é injetada pelo Railway. Ajuste, se quiser, `CACHE_MAX_MB` ao limite de memória do
+   plano e `RATE_LIMIT_*` (veja a tabela acima).
+3. Em **Settings → Networking**, gere um domínio público (ou ligue um domínio próprio) e faça um novo deploy:
+   o endereço da imagem da prévia de link é gravado no build.
 
 Para testar a imagem localmente:
 
