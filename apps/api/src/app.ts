@@ -82,10 +82,10 @@ export async function criarApp(opcoes: OpcoesApp = {}): Promise<FastifyInstance>
     await app.register(fastifyStatic, {
       root: config.webDist,
       cacheControl: false,
-      setHeaders: (res, caminhoArquivo) => {
+      setHeaders: (resposta, caminhoArquivo) => {
         // Arquivos de `assets/` têm hash no nome (Vite): nunca mudam. O resto revalida sempre.
         const relativo = relative(config.webDist, caminhoArquivo).split(sep).join('/');
-        res.setHeader(
+        resposta.header(
           'Cache-Control',
           relativo.startsWith('assets/') ? `public, max-age=${UM_ANO_S}, immutable` : 'no-cache',
         );
