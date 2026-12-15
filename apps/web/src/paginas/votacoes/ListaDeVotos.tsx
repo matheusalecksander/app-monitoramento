@@ -135,13 +135,13 @@ export function ListaDeVotos({ votos, tipo }: Props) {
           Tente tirar algum filtro ou buscar outro nome.
         </EstadoVazio>
       ) : (
-        <ul className="divide-y divide-border rounded-md border border-border bg-surface">
+        <ul className="grid gap-x-12 lg:grid-cols-2">
           {filtrados.slice(0, visiveis).map((v) => {
             const p = v.parlamentar;
             return (
               <li
                 key={`${p.casa}-${p.id}`}
-                className="flex flex-wrap items-center gap-3 p-3 md:flex-nowrap"
+                className="flex items-center gap-3 border-t border-border py-3"
               >
                 <AvatarParlamentar nome={p.nome} fotoUrl={p.fotoUrl} tamanho={40} />
                 <div className="min-w-0 flex-1">

@@ -1,71 +1,64 @@
 /*
- * Tokens do tema (fonte: docs/design.md). Tema claro apenas.
- * Os pares texto/fundo são conferidos por `pnpm --filter @monitor/web contraste` (WCAG AA).
- * Utilitários gerados: bg-bg, bg-surface, text-text, text-text-muted, border-border, bg-primary,
- * text-camara-fg, bg-camara-bg, text-voto-sim-fg, bg-voto-sim (barra), rounded-sm/md/pill,
- * text-titulo-pagina, text-titulo-secao, text-titulo-card, text-apoio, text-legenda, text-mini.
+ * Tokens do tema (fonte: docs/design.md). Claro em `@theme`; escuro em `[data-tema='escuro']`.
+ * `.noite` aplica os tokens escuros a um trecho da página: a faixa do topo é noturna nos dois temas.
+ * Os pares texto/fundo dos dois temas são conferidos por `pnpm --filter @monitor/web contraste`.
+ * `border` é divisor decorativo; `border-forte` é contorno de campo e botão (3:1 ou mais).
  */
 @theme {
-  --color-bg: #f6f6f2;
+  --color-bg: #f7f1fa;
   --color-surface: #ffffff;
-  /* divisor decorativo (cards, linhas); não identifica componente */
-  --color-border: #d6d4cc;
-  /* contorno de campo, botão secundário e etiqueta: 3:1 ou mais */
-  --color-border-forte: #80858e;
-  --color-text: #1b1f23;
-  --color-text-muted: #4b5563;
-  --color-primary: #1d4ed8;
-  --color-primary-soft: #e8eefc;
+  --color-border: #e2d3ea;
+  --color-border-forte: #8a6f9a;
+  --color-text: #260a36;
+  --color-text-muted: #654a75;
+  --color-primary: #8619a8;
+  --color-primary-soft: #f1dcf8;
   --color-on-primary: #ffffff;
+  --color-faixa: #291835;
+  --color-camara-fg: #0b5a43;
+  --color-camara-bg: #d3f0e4;
+  --color-senado-fg: #3b35a0;
+  --color-senado-bg: #e5e4fc;
+  --color-aprovada-fg: #0f5e33;
+  --color-aprovada-bg: #d5f3e0;
+  --color-rejeitada-fg: #9b1c2b;
+  --color-rejeitada-bg: #fde1e3;
+  --color-neutro-fg: #503c5e;
+  --color-neutro-bg: #eadff0;
+  --color-aviso-fg: #74420a;
+  --color-aviso-bg: #fdf0d3;
+  --color-voto-sim: #12924a;
+  --color-voto-sim-fg: #0f5e33;
+  --color-voto-sim-bg: #d5f3e0;
+  --color-voto-nao: #d92d3a;
+  --color-voto-nao-fg: #9b1c2b;
+  --color-voto-nao-bg: #fde1e3;
+  --color-voto-abs: #a56a00;
+  --color-voto-abs-fg: #6e4600;
+  --color-voto-abs-bg: #fbeccb;
+  --color-voto-obs: #cf5410;
+  --color-voto-obs-fg: #8f3b07;
+  --color-voto-obs-bg: #fde8d6;
+  --color-voto-aus: #7d6a8a;
+  --color-voto-aus-fg: #503c5e;
+  --color-voto-aus-bg: #eadff0;
+  --color-voto-secreto-fg: #3b35a0;
+  --color-voto-secreto-bg: #e5e4fc;
 
-  --color-camara-fg: #115e59;
-  --color-camara-bg: #ddf3f0;
-  --color-senado-fg: #5b21b6;
-  --color-senado-bg: #ede9fe;
+  --font-sans: 'Archivo Variable', Archivo, system-ui, sans-serif;
+  --font-titulo: 'Unbounded Variable', Unbounded, var(--font-sans);
 
-  --color-aprovada-fg: #166534;
-  --color-aprovada-bg: #dcfce7;
-  --color-rejeitada-fg: #991b1b;
-  --color-rejeitada-bg: #fee2e2;
-  --color-neutro-fg: #374151;
-  --color-neutro-bg: #e5e7eb;
-  --color-aviso-fg: #7c2d12;
-  --color-aviso-bg: #fff7e6;
-
-  /* barra do placar | texto do selo | fundo do selo */
-  --color-voto-sim: #16a34a;
-  --color-voto-sim-fg: #166534;
-  --color-voto-sim-bg: #dcfce7;
-  --color-voto-nao: #dc2626;
-  --color-voto-nao-fg: #991b1b;
-  --color-voto-nao-bg: #fee2e2;
-  --color-voto-abs: #b45309;
-  --color-voto-abs-fg: #854d0e;
-  --color-voto-abs-bg: #fef3c7;
-  --color-voto-obs: #ea580c;
-  --color-voto-obs-fg: #9a3412;
-  --color-voto-obs-bg: #ffedd5;
-  --color-voto-aus: #6b7280;
-  --color-voto-aus-fg: #374151;
-  --color-voto-aus-bg: #e5e7eb;
-  --color-voto-secreto-fg: #1e3a8a;
-  --color-voto-secreto-bg: #dbeafe;
-
-  --font-sans: 'Inter Variable', Inter, system-ui, sans-serif;
-
-  /* Escala de espaço do design: 1=4px, 2=8, 3=12, 4=16, 5=24, 6=32, 7=48.
-     No Tailwind use p-1, p-2, p-3, p-4, p-6, p-8, p-12 (a escala padrão já é múltipla de 4px). */
-
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
+  /* Raio pequeno em controles, grande em painéis. */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
   --radius-pill: 999px;
 
-  --text-titulo-pagina: 1.75rem;
-  --text-titulo-pagina--line-height: 2.125rem;
+  --text-titulo-pagina: 1.625rem;
+  --text-titulo-pagina--line-height: 1.2;
   --text-titulo-pagina--font-weight: 700;
-  --text-titulo-secao: 1.25rem;
-  --text-titulo-secao--line-height: 1.625rem;
-  --text-titulo-secao--font-weight: 700;
+  --text-titulo-secao: 1.1875rem;
+  --text-titulo-secao--line-height: 1.75rem;
+  --text-titulo-secao--font-weight: 600;
   --text-titulo-card: 1.0625rem;
   --text-titulo-card--line-height: 1.5rem;
   --text-titulo-card--font-weight: 600;
@@ -78,4 +71,49 @@
   --text-legenda--font-weight: 600;
   --text-mini: 0.75rem;
   --text-mini--line-height: 1rem;
+}
+
+/* tema escuro */
+:root[data-tema='escuro'],
+.noite {
+  color-scheme: dark;
+  --color-bg: #170a22;
+  --color-surface: #241033;
+  --color-border: #43245a;
+  --color-border-forte: #a083b5;
+  --color-text: #faf3fd;
+  --color-text-muted: #cdb5dc;
+  --color-primary: #f3a8ff;
+  --color-primary-soft: #3c1c52;
+  --color-on-primary: #2a0a38;
+  --color-faixa: #291835;
+  --color-camara-fg: #86e5bf;
+  --color-camara-bg: #173f38;
+  --color-senado-fg: #c9cbff;
+  --color-senado-bg: #35327a;
+  --color-aprovada-fg: #7be3a0;
+  --color-aprovada-bg: #17452f;
+  --color-rejeitada-fg: #ffb3ab;
+  --color-rejeitada-bg: #5e1c2b;
+  --color-neutro-fg: #dccbe8;
+  --color-neutro-bg: #4a2f5e;
+  --color-aviso-fg: #ffd59a;
+  --color-aviso-bg: #4a2b2c;
+  --color-voto-sim: #4fe39b;
+  --color-voto-sim-fg: #7be3a0;
+  --color-voto-sim-bg: #17452f;
+  --color-voto-nao: #ff6f61;
+  --color-voto-nao-fg: #ffb3ab;
+  --color-voto-nao-bg: #5e1c2b;
+  --color-voto-abs: #ffd25e;
+  --color-voto-abs-fg: #ffdf94;
+  --color-voto-abs-bg: #51391a;
+  --color-voto-obs: #ff9d5c;
+  --color-voto-obs-fg: #ffc49b;
+  --color-voto-obs-bg: #57301f;
+  --color-voto-aus: #a48db5;
+  --color-voto-aus-fg: #dccbe8;
+  --color-voto-aus-bg: #4a2f5e;
+  --color-voto-secreto-fg: #c9cbff;
+  --color-voto-secreto-bg: #35327a;
 }

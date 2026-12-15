@@ -8,6 +8,7 @@ import { ErroPagina } from '@/componentes/ErroPagina';
 import { EstadoVazio } from '@/componentes/EstadoVazio';
 import { EtiquetaTipoVotacao } from '@/componentes/EtiquetaTipoVotacao';
 import { Pagina, Secao } from '@/componentes/Pagina';
+import { PlenarioDaVotacao } from '@/componentes/Plenario';
 import { RodapeFonte } from '@/componentes/RodapeFonte';
 import { SeloResultado } from '@/componentes/SeloResultado';
 import { SeloVoto, visualDoVoto } from '@/componentes/SeloVoto';
@@ -16,6 +17,7 @@ import { TermoGlossario } from '@/componentes/TermoGlossario';
 import { useFiltroCasa } from '@/casa/useFiltroCasa';
 import { ehCasa } from '@/util/casas';
 import { formatarData } from '@/util/formatar';
+import { semPlacarNoTexto } from './votacoes/placarNoTexto';
 import { ListaDeVotos } from './votacoes/ListaDeVotos';
 
 const MSG_SIMBOLICA = 'Votação simbólica: não há registro de como cada parlamentar votou.';
@@ -74,17 +76,29 @@ function Detalhe({ casa, id }: { casa: Casa; id: string }) {
 
 function Conteudo({ v, atualizadoEm }: { v: VotacaoDetalhada; atualizadoEm: number }) {
   const { comCasaAtual } = useFiltroCasa();
-  const titulo = v.descricao ?? v.proposicao?.identificacao ?? 'Votação sem descrição';
   const { placar } = v;
   const totalPlacar = placar.sim + placar.nao + placar.abstencao + placar.outros;
   const temPlacar =
     v.tipoVotacao === 'nominal'
       ? totalPlacar > 0
       : v.tipoVotacao === 'secreta' && placar.sim + placar.nao + placar.abstencao > 0;
+  const descricao = temPlacar ? semPlacarNoTexto(v.descricao) : v.descricao;
+  const titulo = descricao || v.proposicao?.identificacao || 'Votação sem descrição';
   const temPresidente = v.votos.some((x) => visualDoVoto(x.voto).texto.startsWith('Presidente'));
 
   return (
-    <Pagina titulo={titulo}>
+    <Pagina
+      titulo={titulo}
+      destaque={
+        temPlacar ? (
+          <PlenarioDaVotacao
+            placar={placar}
+            votos={v.tipoVotacao === 'nominal' ? v.votos : undefined}
+            porPartido
+          />
+        ) : undefined
+      }
+    >
       <Card className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <ChipCasa casa={v.casa} />
@@ -175,11 +189,11 @@ function Conteudo({ v, atualizadoEm }: { v: VotacaoDetalhada; atualizadoEm: numb
                 A <TermoGlossario termo="orientacao" /> é a recomendação do partido ou bloco aos
                 seus parlamentares. Cada um é livre para votar de outro jeito.
               </p>
-              <ul className="divide-y divide-border rounded-md border border-border bg-surface">
+              <ul className="grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
                 {v.orientacoes.map((o) => (
                   <li
                     key={`${o.partidoOuBloco}-${o.orientacao}`}
-                    className="flex items-center justify-between gap-3 p-3"
+                    className="flex items-center justify-between gap-3 border-t border-border py-3"
                   >
                     <span className="font-semibold">{o.partidoOuBloco}</span>
                     <SeloVoto voto={o.orientacao} />

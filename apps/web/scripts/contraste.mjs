@@ -3,9 +3,12 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-export function lerTokens(css) {
+/** Tokens de um tema. O escuro sobrescreve o claro, como no navegador. */
+export function lerTokens(css, tema = 'claro') {
   const tokens = {};
-  for (const m of css.matchAll(/--color-([\w-]+):\s*(#[0-9a-fA-F]{6})\s*;/g)) tokens[m[1]] = m[2];
+  const trecho = tema === 'claro' ? css.split('/* tema escuro */')[0] : css;
+  for (const m of trecho.matchAll(/--color-([\w-]+):\s*(#[0-9a-fA-F]{6})\s*;/g))
+    tokens[m[1]] = m[2];
   return tokens;
 }
 
@@ -57,8 +60,21 @@ export const PARES = [
   ['rejeitada-fg', 'surface', 4.5, 'texto Rejeitada sobre card'],
 ];
 
-export function conferir(tokens) {
-  return PARES.map(([fg, bg, minimo, desc]) => {
+/** A faixa do topo usa sempre os tokens escuros. */
+export const PARES_FAIXA = [
+  ['text', 'faixa', 4.5, 'texto sobre a faixa'],
+  ['text-muted', 'faixa', 4.5, 'texto de apoio sobre a faixa'],
+  ['primary', 'faixa', 4.5, 'link/termo sobre a faixa'],
+  ['border-forte', 'faixa', 3, 'contorno sobre a faixa'],
+  ['voto-sim', 'faixa', 3, 'cadeira Sim'],
+  ['voto-nao', 'faixa', 3, 'cadeira Não'],
+  ['voto-abs', 'faixa', 3, 'cadeira Abstenção'],
+  ['voto-obs', 'faixa', 3, 'cadeira Obstrução'],
+  ['voto-aus', 'faixa', 3, 'cadeira Outros'],
+];
+
+export function conferir(tokens, pares = PARES) {
+  return pares.map(([fg, bg, minimo, desc]) => {
     if (!tokens[fg] || !tokens[bg]) throw new Error(`Token ausente: ${fg} ou ${bg}`);
     const r = razao(tokens[fg], tokens[bg]);
     return { fg, bg, minimo, desc, razao: r, ok: r >= minimo };
@@ -67,7 +83,8 @@ export function conferir(tokens) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const css = readFileSync(new URL('../src/tema.css', import.meta.url), 'utf8');
-  const res = conferir(lerTokens(css));
+  const escuro = lerTokens(css, 'escuro');
+  const res = [...conferir(lerTokens(css)), ...conferir(escuro, [...PARES, ...PARES_FAIXA])];
   for (const r of res) {
     console.log(
       `${r.ok ? 'ok   ' : 'FALHA'} ${r.razao.toFixed(2).padStart(5)}:1 (min ${r.minimo}) ${r.fg} / ${r.bg}  ${r.desc}`,

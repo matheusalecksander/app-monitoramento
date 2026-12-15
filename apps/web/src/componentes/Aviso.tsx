@@ -15,10 +15,8 @@ export function Aviso({ tipo = 'alerta', titulo, children }: Props) {
   return (
     <div
       role="note"
-      className={`flex gap-3 rounded-md border p-3 text-apoio ${
-        alerta
-          ? 'border-aviso-fg/40 bg-aviso-bg text-aviso-fg'
-          : 'border-primary/30 bg-primary-soft text-text'
+      className={`flex gap-3 rounded-sm p-4 text-apoio ${
+        alerta ? 'bg-aviso-bg text-aviso-fg' : 'bg-primary-soft text-text'
       }`}
     >
       <Icone tamanho={20} className="mt-0.5 shrink-0" />

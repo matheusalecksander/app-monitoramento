@@ -96,30 +96,34 @@ export function EventoAgenda({ evento }: { evento: Evento }) {
   const titulo = evento.tipo ?? evento.descricao ?? 'Evento';
   const detalhe = evento.descricao && evento.descricao !== titulo ? evento.descricao : null;
   return (
-    <article className="space-y-2 rounded-md border border-border bg-surface p-4">
-      <div className="flex flex-wrap items-center gap-2">
-        <ChipCasa casa={evento.casa} />
-        <span className="text-apoio font-semibold">{hora || 'Horário a definir'}</span>
-        {evento.situacao && <span className="text-legenda text-text-muted">{evento.situacao}</span>}
+    <article className="gap-x-6 border-t border-border py-6 first:border-t-0 first:pt-0 max-sm:space-y-3 sm:grid sm:grid-cols-[7rem_minmax(0,1fr)]">
+      <p className="numero text-2xl">{hora || 'Horário a definir'}</p>
+      <div className="min-w-0 space-y-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <ChipCasa casa={evento.casa} />
+          {evento.situacao && (
+            <span className="text-legenda text-text-muted">{evento.situacao}</span>
+          )}
+        </div>
+        <h3 className="text-titulo-card">{titulo}</h3>
+        {detalhe && <p className="text-apoio text-text-muted">{detalhe}</p>}
+        {evento.local && <p className="text-apoio text-text-muted">Local: {evento.local}</p>}
+        {evento.pauta.length > 0 ? (
+          <ol className="space-y-3 border-t border-border pt-3" aria-label="Pauta">
+            {evento.pauta.map((item, i) => (
+              <ItemDePauta
+                key={`${item.ordem ?? 'x'}-${item.proposicao?.id ?? i}`}
+                item={item}
+                casa={evento.casa}
+              />
+            ))}
+          </ol>
+        ) : (
+          <p className="border-t border-border pt-3 text-apoio text-text-muted">
+            {semPauta(evento.casa)}
+          </p>
+        )}
       </div>
-      <h3 className="text-titulo-card">{titulo}</h3>
-      {detalhe && <p className="text-apoio text-text-muted">{detalhe}</p>}
-      {evento.local && <p className="text-apoio text-text-muted">Local: {evento.local}</p>}
-      {evento.pauta.length > 0 ? (
-        <ol className="space-y-3 border-t border-border pt-3" aria-label="Pauta">
-          {evento.pauta.map((item, i) => (
-            <ItemDePauta
-              key={`${item.ordem ?? 'x'}-${item.proposicao?.id ?? i}`}
-              item={item}
-              casa={evento.casa}
-            />
-          ))}
-        </ol>
-      ) : (
-        <p className="border-t border-border pt-3 text-apoio text-text-muted">
-          {semPauta(evento.casa)}
-        </p>
-      )}
     </article>
   );
 }

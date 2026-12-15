@@ -19,12 +19,33 @@ const config = {
   },
 } as const;
 
+interface Props {
+  resultado: ResultadoVotacao;
+  /** Só texto e ícone, em letra de destaque: para abrir a linha de uma lista. */
+  destaque?: boolean;
+}
+
 /** Resultado da votação: Aprovada, Rejeitada ou "Resultado no detalhe" (quando a fonte não informa). */
-export function SeloResultado({ resultado }: { resultado: ResultadoVotacao }) {
+export function SeloResultado({ resultado, destaque = false }: Props) {
   const { texto, classe, Icone } = config[resultado] ?? config.indefinido;
+  if (destaque) {
+    const cor = { aprovada: 'text-aprovada-fg', rejeitada: 'text-rejeitada-fg' };
+    return (
+      <span
+        className={`inline-flex items-center gap-2 ${
+          resultado === 'indefinido'
+            ? 'text-apoio font-semibold text-text-muted'
+            : `numero text-corpo ${cor[resultado]}`
+        }`}
+      >
+        <Icone tamanho={18} />
+        {texto}
+      </span>
+    );
+  }
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-pill px-2 py-0.5 text-legenda ${classe}`}
+      className={`inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1 text-legenda ${classe}`}
     >
       <Icone tamanho={14} />
       {texto}

@@ -76,14 +76,11 @@ function Corpo({ p, atualizadoEm }: { p: Proposicao; atualizadoEm: number }) {
   return (
     <>
       {p.resumo && (
-        <section
-          aria-labelledby="resumo"
-          className="rounded-md border border-primary/30 bg-primary-soft p-4"
-        >
+        <section aria-labelledby="resumo" className="rounded-md bg-primary-soft p-6">
           <h2 id="resumo" className="text-titulo-secao">
             Resumo
           </h2>
-          <p className="mt-2 text-corpo">{p.resumo}</p>
+          <p className="mt-2 max-w-prose text-lg">{p.resumo}</p>
           <p className="mt-2 text-legenda text-text-muted">
             Montado só com informações oficiais do projeto (ementa, temas, autores e situação), sem
             interpretação nossa.
@@ -95,7 +92,7 @@ function Corpo({ p, atualizadoEm }: { p: Proposicao; atualizadoEm: number }) {
         <p className="text-apoio text-text-muted">
           A <TermoGlossario termo="ementa" /> é o resumo oficial que acompanha o projeto.
         </p>
-        <p className="text-corpo">
+        <p className="max-w-prose text-corpo">
           {p.ementa ?? 'Este projeto não tem ementa oficial disponível.'}
         </p>
         {p.ementaDetalhada && (
