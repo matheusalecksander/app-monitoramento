@@ -90,12 +90,13 @@ describe('Início', () => {
       'href',
       '/proposicoes/camara/10',
     );
-    expect(within(pauta).getByText(/03\/11\/2026, 14h30/)).toBeInTheDocument();
+    expect(within(pauta).getByText('14h30')).toBeInTheDocument();
+    expect(within(pauta).getByText('03/11/2026')).toBeInTheDocument();
 
     const votos = await screen.findByRole('region', { name: 'Últimas votações' });
     expect(await within(votos).findByText('Aprovada')).toBeInTheDocument();
     expect(within(votos).getByText('Resultado no detalhe')).toBeInTheDocument();
-    expect(within(votos).getAllByText('Ver placar e votos →')).toHaveLength(2);
+    expect(within(votos).getAllByText('Ver placar e votos')).toHaveLength(2);
     expect(within(votos).getByText(/não mostramos o placar/i)).toBeInTheDocument();
     expect(within(votos).getByText('Votação nominal')).toBeInTheDocument(); // só no Senado
 

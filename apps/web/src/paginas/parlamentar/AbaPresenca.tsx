@@ -36,7 +36,7 @@ function BarraSenado({ p }: { p: PresencaParlamentar }) {
       <div
         role="img"
         aria-label={`Sessões consideradas: ${resumo}`}
-        className="flex h-3 w-full overflow-hidden rounded-pill bg-neutro-bg"
+        className="flex h-5 w-full overflow-hidden rounded-pill bg-neutro-bg"
       >
         {total > 0 &&
           partes
@@ -113,7 +113,7 @@ function Percentual({ valor }: { valor: number | null }) {
       —
     </p>
   ) : (
-    <p className="text-5xl font-bold text-primary" data-testid="percentual">
+    <p className="numero text-7xl text-primary" data-testid="percentual">
       {formatarPercentual(valor)}
     </p>
   );
@@ -124,7 +124,7 @@ function ListaSessoesCamara({ eventos }: { eventos: Evento[] }) {
     return <p className="text-apoio text-text-muted">Nenhuma presença registrada no período.</p>;
   }
   return (
-    <ul className="divide-y divide-border rounded-md border border-border bg-surface">
+    <ul className="divide-y divide-border rounded-md bg-surface">
       {eventos.map((e) => (
         <li key={e.id} className="p-3">
           <p className="text-apoio text-text-muted">{formatarDataHora(e.inicio)}</p>
@@ -142,7 +142,7 @@ function ListaSessoesSenado({ sessoes }: { sessoes: NonNullable<PresencaParlamen
     );
   }
   return (
-    <ul className="divide-y divide-border rounded-md border border-border bg-surface">
+    <ul className="divide-y divide-border rounded-md bg-surface">
       {sessoes.map((s) => (
         <li key={s.codigoSessao} className="flex flex-wrap items-center justify-between gap-2 p-3">
           <span className="text-corpo">Sessão de {formatarData(s.data)}</span>

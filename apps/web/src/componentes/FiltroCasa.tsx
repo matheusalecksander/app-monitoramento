@@ -8,11 +8,15 @@ const OPCOES: { valor: Valor; rotulo: string }[] = [
   { valor: 'senado', rotulo: 'Senado' },
 ];
 
-/** Filtro global Ambos / Câmara / Senado, ligado ao `?casa=` da URL. Selecionado: fundo azul + check. */
+/** Filtro global Ambos / Câmara / Senado, ligado ao `?casa=` da URL. Selecionado: fundo de destaque + check. */
 export function FiltroCasa() {
   const { casa, definir } = useFiltroCasa();
   return (
-    <div role="group" aria-label="Mostrar dados de" className="inline-flex gap-2">
+    <div
+      role="group"
+      aria-label="Mostrar dados de"
+      className="inline-flex gap-1 rounded-sm bg-bg p-1"
+    >
       {OPCOES.map((o) => {
         const ativo = o.valor === casa;
         return (
@@ -21,10 +25,8 @@ export function FiltroCasa() {
             type="button"
             aria-pressed={ativo}
             onClick={() => definir(o.valor)}
-            className={`inline-flex min-h-11 items-center gap-1.5 rounded-pill border px-4 text-apoio font-semibold ${
-              ativo
-                ? 'border-primary bg-primary text-on-primary'
-                : 'border-border-forte bg-surface text-text hover:bg-primary-soft'
+            className={`inline-flex min-h-11 items-center gap-1.5 rounded-sm px-4 text-apoio font-semibold ${
+              ativo ? 'bg-primary text-on-primary' : 'text-text hover:bg-primary-soft'
             }`}
           >
             {ativo && <IconeCheck tamanho={16} />}

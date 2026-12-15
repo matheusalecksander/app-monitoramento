@@ -31,7 +31,7 @@ export function AvatarParlamentar({ nome, fotoUrl, tamanho = 48 }: Props) {
       style={estilo}
       loading="lazy"
       onError={() => setFalhou(true)}
-      className="shrink-0 rounded-pill bg-neutro-bg object-cover"
+      className="shrink-0 rounded-pill bg-neutro-bg object-cover object-top"
     />
   );
 }

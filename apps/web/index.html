@@ -3,6 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#291835" />
+    <script>
+      // Antes da primeira pintura, para a página não piscar no tema errado.
+      (function () {
+        var salvo = null;
+        try {
+          salvo = localStorage.getItem('monitor.tema');
+        } catch (e) {}
+        var escuro = salvo
+          ? salvo === 'escuro'
+          : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.tema = escuro ? 'escuro' : 'claro';
+      })();
+    </script>
     <title>Monitor do Congresso</title>
   </head>
   <body>

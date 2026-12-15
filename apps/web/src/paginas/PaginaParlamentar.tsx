@@ -97,8 +97,7 @@ function Perfil({ casa, id }: { casa: Casa; id: string }) {
   const comum = { casa, id, periodo, hoje, aoEscolherAtalho, aoEscolherIntervalo };
 
   return (
-    <Pagina titulo={p.nome} descricao="Presença, votos e projetos, com dados oficiais.">
-      <CabecalhoParlamentar parlamentar={p} />
+    <Pagina titulo={p.nome} destaque={<CabecalhoParlamentar parlamentar={p} />}>
       <Abas
         rotulo="Seções do perfil"
         abas={ABAS}

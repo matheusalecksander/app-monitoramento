@@ -3,6 +3,7 @@ import { useVotacoes } from '@/api';
 import { AvisoParcial } from '@/componentes/AvisoParcial';
 import { AvisoListaVotacoesCamara, CartaoVotacao } from '@/componentes/CartaoVotacao';
 import { Botao } from '@/componentes/Botao';
+import { classePainel } from '@/componentes/Card';
 import { EstadoConsulta } from '@/componentes/EstadoConsulta';
 import { EstadoVazio } from '@/componentes/EstadoVazio';
 import { FiltroCasa } from '@/componentes/FiltroCasa';
@@ -44,8 +45,8 @@ export function PaginaVotacoes() {
     <Pagina
       titulo="Votações"
       descricao="As votações mais recentes do Plenário. Abra uma para ver o placar e como cada parlamentar votou."
+      naFaixa={<FiltroCasa />}
     >
-      <FiltroCasa />
       <FiltrosVotacoes valores={{ inicio, fim, limite }} aoMudar={mudar} />
       <EstadoConsulta
         consulta={consulta}
@@ -66,7 +67,7 @@ export function PaginaVotacoes() {
                 </div>
               </EstadoVazio>
             ) : (
-              <ul className="space-y-3">
+              <ul className={classePainel}>
                 {itens.map((v) => (
                   <li key={`${v.casa}-${v.id}`}>
                     <CartaoVotacao votacao={v} />

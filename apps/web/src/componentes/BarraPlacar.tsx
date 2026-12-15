@@ -21,7 +21,7 @@ export function BarraPlacar({ placar }: { placar: Placar }) {
       <div
         role="img"
         aria-label={`Placar: ${resumo}`}
-        className="flex h-3 w-full overflow-hidden rounded-pill bg-neutro-bg"
+        className="flex h-5 w-full overflow-hidden rounded-pill bg-neutro-bg"
       >
         {total > 0 &&
           presentes.map((s) => (
@@ -32,7 +32,7 @@ export function BarraPlacar({ placar }: { placar: Placar }) {
             />
           ))}
       </div>
-      <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-apoio">
+      <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-corpo font-semibold">
         {presentes.map((s) => (
           <li key={s.chave} className="flex items-center gap-1.5">
             <span aria-hidden="true" className={`size-3 rounded-sm ${s.barra}`} />

@@ -33,15 +33,15 @@ export function PaginaGlossario() {
           ))}
         </ul>
       </nav>
-      <dl className="space-y-3">
+      <dl className="grid gap-4 md:grid-cols-2">
         {TERMOS.map((t) => (
           <Card
             key={t.slug}
             como="div"
             id={t.slug}
-            className="scroll-mt-4 target:border-primary target:bg-primary-soft"
+            className="scroll-mt-4 target:bg-primary-soft target:outline-2 target:outline-primary"
           >
-            <dt className="text-titulo-card">
+            <dt className="text-titulo-secao">
               {t.termo}
               {t.porExtenso && (
                 <span className="font-normal text-text-muted"> — {t.porExtenso}</span>

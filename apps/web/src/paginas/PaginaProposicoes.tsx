@@ -59,8 +59,8 @@ export function PaginaProposicoes() {
     <Pagina
       titulo="Projetos"
       descricao="Projetos de lei e outras propostas apresentados recentemente no Congresso."
+      naFaixa={<FiltroCasa />}
     >
-      <FiltroCasa />
       <FiltrosProposicoes
         periodo={periodo}
         tipos={tipos}
@@ -78,7 +78,10 @@ export function PaginaProposicoes() {
                 Tente um período maior, tire algum filtro de tipo ou busque outra palavra.
               </EstadoVazio>
             ) : (
-              <ul className="grid gap-3 md:grid-cols-2" aria-label="Projetos encontrados">
+              <ul
+                className="grid gap-x-12 md:grid-cols-2 [&>li]:border-t [&>li]:border-border"
+                aria-label="Projetos encontrados"
+              >
                 {itens.map((p) => (
                   <li key={`${p.casa}-${p.id}`}>
                     <CartaoProposicao proposicao={p} />

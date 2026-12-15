@@ -7,25 +7,57 @@ interface PaginaProps {
   descricao?: ReactNode;
   /** Mostra o botão Compartilhar (padrão: sim; toda página tem URL própria). */
   compartilhar?: boolean;
+  /** Conteúdo da faixa, abaixo da descrição (filtros, dados do parlamentar). */
+  naFaixa?: ReactNode;
+  /** Destaque em largura total, abaixo do título (ex.: plenário). */
+  destaque?: ReactNode;
   children?: ReactNode;
 }
 
+/** Acima deste tamanho o título é uma frase da fonte oficial, não um nome: letra menor. */
+const TITULO_LONGO = 60;
+
 /** Estrutura padrão de página: título (h1), botão compartilhar e `document.title`. */
-export function Pagina({ titulo, descricao, compartilhar = true, children }: PaginaProps) {
+export function Pagina({
+  titulo,
+  descricao,
+  compartilhar = true,
+  naFaixa,
+  destaque,
+  children,
+}: PaginaProps) {
   useEffect(() => {
     document.title = `${titulo} · Monitor do Congresso`;
   }, [titulo]);
   return (
-    <div className="space-y-6">
-      <header className="space-y-2">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <h1 className="text-titulo-pagina md:text-4xl">{titulo}</h1>
-          {compartilhar && <BotaoCompartilhar titulo={titulo} />}
+    <>
+      <header className="noite mx-[calc(50%-50vw)] bg-faixa">
+        <div className="mx-auto max-w-6xl space-y-6 px-4 pb-10 pt-6 md:pt-8">
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+            <div className="min-w-0 flex-1 basis-80 space-y-3">
+              <h1
+                className={
+                  titulo.length > TITULO_LONGO
+                    ? 'text-titulo-secao md:text-2xl'
+                    : 'text-titulo-pagina md:text-4xl'
+                }
+              >
+                {titulo}
+              </h1>
+              {descricao && (
+                <div className="max-w-prose text-corpo text-text-muted">{descricao}</div>
+              )}
+            </div>
+            <div className="flex flex-wrap items-center gap-4">
+              {naFaixa}
+              {compartilhar && <BotaoCompartilhar titulo={titulo} />}
+            </div>
+          </div>
+          {destaque}
         </div>
-        {descricao && <p className="text-corpo text-text-muted">{descricao}</p>}
       </header>
-      {children}
-    </div>
+      <div className="space-y-12 pt-8 md:pt-12">{children}</div>
+    </>
   );
 }
 
@@ -41,8 +73,8 @@ interface SecaoProps {
 /** Bloco com título de seção (h2). */
 export function Secao({ id, titulo, acao, children }: SecaoProps) {
   return (
-    <section aria-labelledby={id} className="space-y-3">
-      <div className="flex items-baseline justify-between gap-3">
+    <section aria-labelledby={id} className="space-y-4">
+      <div className="flex items-baseline justify-between gap-3 border-t-2 border-text pt-4">
         <h2 id={id} className="text-titulo-secao">
           {titulo}
         </h2>

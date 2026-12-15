@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { comCasa, useFiltroCasa, useRestaurarCasa } from '@/casa/useFiltroCasa';
+import { BotaoTema } from '@/componentes/BotaoTema';
 import {
   IconeBusca,
   IconeCalendario,
@@ -36,7 +37,7 @@ function BuscaParlamentar() {
   }
 
   return (
-    <form role="search" onSubmit={enviar} className="flex w-full gap-2 md:max-w-sm">
+    <form role="search" onSubmit={enviar} className="flex w-full gap-2 lg:max-w-sm">
       <label htmlFor="busca-parlamentar" className="sr-only">
         Buscar deputado ou senador
       </label>
@@ -54,7 +55,7 @@ function BuscaParlamentar() {
         className="inline-flex min-h-11 items-center gap-1.5 rounded-sm bg-primary px-4 text-apoio font-semibold text-on-primary hover:bg-primary/90"
       >
         <IconeBusca tamanho={18} />
-        Buscar
+        <span className="lg:sr-only">Buscar</span>
       </button>
     </form>
   );
@@ -64,7 +65,10 @@ function BuscaParlamentar() {
 function NavTopo() {
   const { comCasaAtual } = useFiltroCasa();
   return (
-    <nav aria-label="Navegação principal" className="hidden md:block">
+    <nav
+      aria-label="Navegação principal"
+      className="hidden md:max-lg:order-last md:max-lg:w-full md:block"
+    >
       <ul className="flex gap-1">
         {ITENS.map(({ para, rotulo, ...resto }) => (
           <li key={para}>
@@ -72,8 +76,10 @@ function NavTopo() {
               to={comCasaAtual(para)}
               end={'fim' in resto}
               className={({ isActive }) =>
-                `inline-flex min-h-11 items-center rounded-sm px-3 text-corpo font-semibold ${
-                  isActive ? 'bg-primary-soft text-primary' : 'text-text hover:bg-primary-soft'
+                `inline-flex min-h-11 items-center border-b-[3px] px-3 text-corpo font-semibold ${
+                  isActive
+                    ? 'border-primary text-text'
+                    : 'border-transparent text-text-muted hover:text-text'
                 }`
               }
             >
@@ -126,25 +132,26 @@ export function Layout() {
   }, [pathname, hash]);
 
   return (
-    <div className="min-h-dvh bg-bg">
+    <div className="min-h-dvh overflow-x-clip bg-bg">
       <a
         href="#conteudo"
         className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-sm focus:bg-primary focus:px-3 focus:py-2 focus:text-on-primary"
       >
         Ir para o conteúdo
       </a>
-      <header className="border-b border-border bg-surface">
-        <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-3 md:flex-row md:items-center md:gap-6">
-          <Link to={comCasaAtual('/')} className="text-titulo-card font-bold text-text">
+      <header className="noite bg-faixa">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3">
+          <Link to={comCasaAtual('/')} className="numero mr-auto text-xl text-text lg:mr-0">
             Monitor do Congresso
           </Link>
           <NavTopo />
-          <div className="md:ml-auto md:flex-1 md:flex md:justify-end">
+          <div className="max-md:order-last max-md:w-full md:flex md:flex-1 md:justify-end">
             <BuscaParlamentar />
           </div>
+          <BotaoTema />
         </div>
       </header>
-      <main id="conteudo" className="mx-auto max-w-5xl px-4 pb-24 pt-5 md:pb-10">
+      <main id="conteudo" className="mx-auto max-w-6xl px-4 pb-28 md:pb-16">
         <Outlet />
       </main>
       <NavInferior />

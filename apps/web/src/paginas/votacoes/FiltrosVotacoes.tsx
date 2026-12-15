@@ -52,7 +52,7 @@ export function FiltrosVotacoes({ valores, aoMudar }: Props) {
   }
 
   return (
-    <div className="space-y-3 rounded-md border border-border bg-surface p-4">
+    <div className="space-y-4">
       <div role="group" aria-label="Período" className="flex flex-wrap gap-2">
         {ATALHOS.map((a) => (
           <button

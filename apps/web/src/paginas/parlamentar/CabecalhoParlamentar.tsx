@@ -1,6 +1,5 @@
 import type { Parlamentar } from '@/api';
 import { AvatarParlamentar } from '@/componentes/AvatarParlamentar';
-import { Card } from '@/componentes/Card';
 import { ChipCasa } from '@/componentes/ChipCasa';
 import { NOME_CASA } from '@/util/casas';
 
@@ -10,8 +9,8 @@ export function CabecalhoParlamentar({ parlamentar: p }: { parlamentar: Parlamen
   const telefone = p.detalhes?.gabinete?.telefone ?? null;
   const partidoUf = [p.partido, p.uf].filter(Boolean).join(' · ');
   return (
-    <Card como="section" aria-label="Dados do parlamentar" className="flex gap-4">
-      <AvatarParlamentar nome={p.nome} fotoUrl={p.fotoUrl} tamanho={72} />
+    <section aria-label="Dados do parlamentar" className="flex w-full items-center gap-5">
+      <AvatarParlamentar nome={p.nome} fotoUrl={p.fotoUrl} tamanho={128} />
       <div className="min-w-0 flex-1 space-y-2">
         <div className="flex flex-wrap items-center gap-2">
           <ChipCasa casa={p.casa} />
@@ -53,6 +52,6 @@ export function CabecalhoParlamentar({ parlamentar: p }: { parlamentar: Parlamen
           </a>
         )}
       </div>
-    </Card>
+    </section>
   );
 }

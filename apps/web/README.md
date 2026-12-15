@@ -6,7 +6,7 @@ React + Vite + TypeScript + Tailwind v4 + React Router + TanStack Query. Visual:
 
 | Pasta                   | O que tem                                                                                   |
 | ----------------------- | ------------------------------------------------------------------------------------------- |
-| `src/tema.css`          | Tokens do tema (cores, fontes, raios, tipografia). Tema claro apenas                        |
+| `src/tema.css`          | Tokens do tema (cores, fontes, raios, tipografia), claro e escuro                           |
 | `src/api/`              | `apiGet`, `ErroDaApi`, tipos das respostas e um hook por recurso. Importe tudo de `@/api`   |
 | `src/componentes/`      | Componentes compartilhados (um arquivo cada) e cartões de domínio (`Cartao*`)               |
 | `src/glossario/`        | `termos.ts`: dicionário único (tooltips e página `/glossario`)                              |
@@ -26,8 +26,7 @@ Aliases: `@/` aponta para `src/`; `@dominio` aponta para `apps/api/src/dominio/t
 const { casaApi, comCasaAtual } = useFiltroCasa();      // filtro global; comCasaAtual('/x') mantém ?casa=
 const consulta = useVotacoes({ casa: casaApi, limite: 20 });
 return (
-  <Pagina titulo="Votações" descricao="...">             {/* h1 + Compartilhar + document.title */}
-    <FiltroCasa />
+  <Pagina titulo="Votações" descricao="..." naFaixa={<FiltroCasa />}> {/* h1 + Compartilhar + document.title */}
     <EstadoConsulta consulta={consulta}>                 {/* skeleton, erro com "Tentar de novo" */}
       {({ itens, avisos }) => (
         <>
@@ -41,6 +40,6 @@ return (
 );
 ```
 
-Regras: dentro de um link (`CardLink`) não ponha botão nem `TermoGlossario` (use o texto por extenso, como em
+Regras: dentro de um link (`CardLink`, `LinhaLink`) não ponha botão nem `TermoGlossario` (use o texto por extenso, como em
 `CartaoProposicao`); termo técnico em texto corrido usa `<TermoGlossario termo="ementa" />`; aba ativa
 vai em `?aba=`; todo voto passa por `SeloVoto` e todo resultado por `SeloResultado`.
