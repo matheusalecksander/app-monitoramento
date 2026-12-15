@@ -1,6 +1,6 @@
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { lerConfig } from '../src/config.js';
 import { clientesFalsos, appDeTeste } from './rotas/util.js';
@@ -16,6 +16,7 @@ beforeAll(async () => {
   await mkdir(join(pasta, 'assets'));
   await writeFile(join(pasta, 'index.html'), HTML);
   await writeFile(join(pasta, 'favicon.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>');
+  await writeFile(join(pasta, '.env'), 'SEGREDO=1');
   await writeFile(join(pasta, 'assets', 'app-123.js'), 'console.log("oi");');
 });
 
@@ -75,6 +76,15 @@ describe('front estático servido pela API', () => {
     expect(r.statusCode).toBe(404);
     expect(r.headers['content-type']).toContain('application/json');
     expect(r.json().erro.codigo).toBe('nao_encontrado');
+  });
+
+  it('não entrega arquivo oculto nem arquivo fora da pasta', async () => {
+    const app = await appComWeb(pasta);
+    const fora = `/..%2f${basename(vazia)}%2ffora.txt`;
+    await writeFile(join(vazia, 'fora.txt'), 'SEGREDO=2');
+    for (const url of ['/.env', '/%2eenv', fora, fora.replace('..', '%2e%2e')]) {
+      expect((await app.inject(url)).body, url).not.toContain('SEGREDO');
+    }
   });
 
   it('mantém o 404 JSON em /api e em métodos que não são GET', async () => {
