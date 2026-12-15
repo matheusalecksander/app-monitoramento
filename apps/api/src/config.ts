@@ -16,8 +16,8 @@ export interface Config {
    */
   cacheMaxMb: number;
   /**
-   * Quantos proxies confiáveis ficam na frente da API (env `TRUST_PROXY_HOPS`, padrão 1: o do
-   * Railway). O IP do usuário é lido a essa distância no fim do `X-Forwarded-For`; o que vem
+   * Quantos proxies confiáveis ficam na frente da API (env `TRUST_PROXY_HOPS`, padrão 1).
+   * No Railway são 2. O IP do usuário é lido a essa distância no fim do `X-Forwarded-For`; o que vem
    * antes pode ser forjado pelo cliente.
    */
   trustProxyHops: number;

@@ -14,6 +14,8 @@ COPY apps/web/package.json apps/web/
 RUN pnpm install --frozen-lockfile
 
 COPY . .
+# Domínio do site (o Railway preenche), para a imagem da prévia de link ter endereço completo
+ARG RAILWAY_PUBLIC_DOMAIN
 RUN pnpm build
 
 # Somente as dependências de produção da API (--legacy: o workspace não usa inject-workspace-packages)
