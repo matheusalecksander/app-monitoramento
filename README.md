@@ -5,7 +5,7 @@ Aplicação web para acompanhar a Câmara dos Deputados e o Senado Federal. A es
 
 ## Como rodar
 
-Requisitos: Node 20+ (testado no 24) e pnpm 11.
+Requisitos: Node 22+ (testado no 24) e pnpm 11.
 
 ```bash
 pnpm install
@@ -15,7 +15,7 @@ pnpm dev               # API em http://localhost:3333 e web em http://localhost:
 
 Outros scripts (na raiz): `pnpm build`, `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm format`.
 O gate de qualidade é `pnpm lint`, `pnpm typecheck`, `pnpm test` e `pnpm build` (tudo junto: `pnpm check`).
-O `typecheck` cobre `src` e `test` de cada app.
+O `typecheck` cobre `src` e `test` de cada app. O CI (`.github/workflows/ci.yml`) roda o `pnpm check` em todo PR e na `main`.
 
 Em produção, a própria API serve o build do front (`apps/web/dist`) no mesmo serviço e domínio; `/api` segue
 sendo a API.
@@ -61,7 +61,7 @@ apps/
 ## Deploy (Railway)
 
 O deploy é uma imagem Docker só, com a API servindo o front. O Railway builda o `Dockerfile` a cada push no
-`main` (config em `railway.json`, com healthcheck em `/api/health`); não há CI.
+`main` (config em `railway.json`, com healthcheck em `/api/health`); o deploy não espera o CI.
 
 1. No Railway: **New Project → Deploy from GitHub repo** e escolha este repositório.
    Se ele criar um serviço para o front, apague-o: a API já serve o site.
@@ -84,6 +84,7 @@ número de proxies na frente da API mudou: ajuste `TRUST_PROXY_HOPS`.
 ## Documentação
 
 - [`docs/PRD.md`](docs/PRD.md): especificação do produto.
+- [`docs/PRD-agente.md`](docs/PRD-agente.md): especificação do agente de perguntas (em desenvolvimento).
 - [`docs/api.md`](docs/api.md): rotas do BFF, erros, falha parcial (`avisos`) e decisões das rotas.
 - [`docs/fontes.md`](docs/fontes.md): clientes da Câmara e do Senado e divergências entre o PRD e as APIs reais.
 - [`docs/medicoes.md`](docs/medicoes.md): tempos de resposta medidos contra as APIs reais.
