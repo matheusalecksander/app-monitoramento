@@ -29,6 +29,8 @@ Como os clientes HTTP consomem as APIs públicas e onde a API real diverge do qu
 - `/votacoes` e `/proposicoes` respondem 400 a períodos de mais de 3 meses (confirmado em 16/12/2026). O
   cliente divide o período em janelas de até 90 dias e junta os resultados. `/eventos` e
   `/deputados/{id}/eventos` aceitam períodos maiores e não são divididos.
+- Em `/votacoes`, `dataFim` é exclusiva: um período de 28/10 a 28/10 volta vazio. O cliente pede um dia a mais.
+  Em `/proposicoes`, `/eventos` e `/deputados/{id}/eventos` a data final entra no resultado.
 - Listagens de votações (`/votacoes`, `/eventos/{id}/votacoes`, `/proposicoes/{id}/votacoes`) não trazem
   placar nem informam se é nominal. Só `/votacoes/{id}/votos` permite saber. Nas listas, o cliente devolve
   `nominal: false` e placar zerado; use `obterVotacao` para o valor real.
