@@ -26,6 +26,9 @@ Como os clientes HTTP consomem as APIs públicas e onde a API real diverge do qu
   endpoints de detalhe (`pauta`, `deputados`, `votacoes`, `votos`, `orientacoes`, `autores`,
   `tramitacoes`, `temas`); esses devolvem tudo de uma vez, sem `rel=next`. `itens=100` só vai nas listas
   principais (`deputados`, `eventos`, `votacoes`, `proposicoes`, `orgaos`, eventos do deputado).
+- `/votacoes` e `/proposicoes` respondem 400 a períodos de mais de 3 meses (confirmado em 16/12/2026). O
+  cliente divide o período em janelas de até 90 dias e junta os resultados. `/eventos` e
+  `/deputados/{id}/eventos` aceitam períodos maiores e não são divididos.
 - Listagens de votações (`/votacoes`, `/eventos/{id}/votacoes`, `/proposicoes/{id}/votacoes`) não trazem
   placar nem informam se é nominal. Só `/votacoes/{id}/votos` permite saber. Nas listas, o cliente devolve
   `nominal: false` e placar zerado; use `obterVotacao` para o valor real.

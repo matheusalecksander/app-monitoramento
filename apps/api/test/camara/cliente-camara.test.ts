@@ -77,6 +77,50 @@ describe('ClienteCamara', () => {
     expect(v.every((x) => x.casa === 'camara')).toBe(true);
   });
 
+  it('divide votações de mais de 90 dias em janelas sem sobreposição, da mais recente à mais antiga', async () => {
+    const votacao = (id: string) => ({ dados: [{ id }], links: [] });
+    const fim = '&idOrgao=180&ordem=DESC&ordenarPor=dataHoraRegistro';
+    const { cliente, chamadas } = clienteComRotas({
+      [`/votacoes?itens=100&dataInicio=2026-04-04&dataFim=2026-07-03${fim}`]: votacao('3-1'),
+      [`/votacoes?itens=100&dataInicio=2026-01-03&dataFim=2026-04-03${fim}`]: votacao('2-1'),
+      [`/votacoes?itens=100&dataInicio=2026-01-01&dataFim=2026-01-02${fim}`]: votacao('1-1'),
+    });
+    const v = await cliente.listarVotacoes({
+      dataInicio: '2026-01-01',
+      dataFim: '2026-07-03',
+      idOrgao: 180,
+    });
+    expect(v.map((x) => x.id)).toEqual(['3-1', '2-1', '1-1']);
+    expect(chamadas).toHaveLength(3);
+  });
+
+  it('período de 90 dias, o limite, cabe em uma consulta só', async () => {
+    const { cliente, chamadas } = clienteComRotas({ '/votacoes': { dados: [], links: [] } });
+    await cliente.listarVotacoes({ dataInicio: '2026-01-01', dataFim: '2026-04-01' });
+    expect(chamadas).toHaveLength(1);
+  });
+
+  it('divide proposições de mais de 90 dias e mantém a ordem por id', async () => {
+    const pagina = (...ids: number[]) => ({
+      dados: ids.map((id) => ({ id, siglaTipo: 'PL', numero: id, ano: 2026, ementa: 'x' })),
+      links: [],
+    });
+    const fim = '&siglaTipo=PL&ordem=DESC&ordenarPor=id';
+    const { cliente, chamadas } = clienteComRotas({
+      [`/proposicoes?itens=100&dataApresentacaoInicio=2026-01-02&dataApresentacaoFim=2026-04-02${fim}`]:
+        pagina(30, 10),
+      [`/proposicoes?itens=100&dataApresentacaoInicio=2026-01-01&dataApresentacaoFim=2026-01-01${fim}`]:
+        pagina(20),
+    });
+    const lista = await cliente.listarProposicoes({
+      dataApresentacaoInicio: '2026-01-01',
+      dataApresentacaoFim: '2026-04-02',
+      siglaTipo: 'PL',
+    });
+    expect(lista.map((p) => p.id)).toEqual(['30', '20', '10']);
+    expect(chamadas).toHaveLength(2);
+  });
+
   it('obtém votação nominal com placar a partir dos votos', async () => {
     const { cliente } = clienteComRotas({
       '/votacoes/2481721-32': fixture('votacao-detalhe'),

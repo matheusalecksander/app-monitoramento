@@ -42,6 +42,7 @@ import type {
 } from './tipos.js';
 import { normalizarProposicaoResumo } from './normalizadores.js';
 import type { ProposicaoResumo } from '../../dominio/tipos.js';
+import { diasEntre, somarDias } from '../senado/util.js';
 
 export const BASE_URL_CAMARA = 'https://dadosabertos.camara.leg.br/api/v2';
 export const FONTE_CAMARA = 'Câmara dos Deputados';
@@ -66,6 +67,22 @@ type Query = Record<string, string | number | undefined>;
 export interface FiltroPeriodo {
   dataInicio?: string;
   dataFim?: string;
+}
+
+/** `/votacoes` e `/proposicoes` respondem 400 a períodos de mais de 3 meses (90 dias sempre passam). */
+const MAX_DIAS_CONSULTA = 90;
+
+/** Divide o período em janelas aceitas pela Câmara, da mais recente para a mais antiga. */
+function dividirPeriodo({ dataInicio, dataFim }: FiltroPeriodo): FiltroPeriodo[] {
+  if (!dataInicio || !dataFim) return [{ dataInicio, dataFim }];
+  const janelas: FiltroPeriodo[] = [];
+  let fim = dataFim;
+  while (diasEntre(dataInicio, fim) > MAX_DIAS_CONSULTA) {
+    const inicio = somarDias(fim, -MAX_DIAS_CONSULTA);
+    janelas.push({ dataInicio: inicio, dataFim: fim });
+    fim = somarDias(inicio, -1);
+  }
+  return [...janelas, { dataInicio, dataFim: fim }];
 }
 
 export class ClienteCamara {
@@ -199,12 +216,17 @@ export class ClienteCamara {
   // Votações
 
   async listarVotacoes(filtros: FiltroPeriodo & { idOrgao?: number } = {}): Promise<Votacao[]> {
-    const dtos = await this.lista<VotacaoCamaraDto>('/votacoes', this.ttlPorPeriodo(filtros), {
-      ...filtros,
-      ordem: 'DESC',
-      ordenarPor: 'dataHoraRegistro',
-    });
-    return dtos.map((d) => normalizarVotacao(d));
+    const partes = await Promise.all(
+      dividirPeriodo(filtros).map((janela) =>
+        this.lista<VotacaoCamaraDto>('/votacoes', this.ttlPorPeriodo(janela), {
+          ...filtros,
+          ...janela,
+          ordem: 'DESC',
+          ordenarPor: 'dataHoraRegistro',
+        }),
+      ),
+    );
+    return partes.flat().map((d) => normalizarVotacao(d));
   }
 
   /** Detalhe da votação com placar e `nominal` calculados a partir dos votos. */
@@ -246,12 +268,26 @@ export class ClienteCamara {
       keywords?: string;
     } = {},
   ): Promise<ProposicaoResumo[]> {
-    const dtos = await this.lista<ProposicaoListaCamaraDto>('/proposicoes', this.ttl.listas, {
-      ...filtros,
-      ordem: 'DESC',
-      ordenarPor: 'id',
+    const janelas = dividirPeriodo({
+      dataInicio: filtros.dataApresentacaoInicio,
+      dataFim: filtros.dataApresentacaoFim,
     });
-    return dtos.map(normalizarProposicaoResumo);
+    const partes = await Promise.all(
+      janelas.map(({ dataInicio, dataFim }) =>
+        this.lista<ProposicaoListaCamaraDto>('/proposicoes', this.ttl.listas, {
+          ...filtros,
+          dataApresentacaoInicio: dataInicio,
+          dataApresentacaoFim: dataFim,
+          ordem: 'DESC',
+          ordenarPor: 'id',
+        }),
+      ),
+    );
+    // O id não segue a data à risca: reordena para valer a ordem por id entre as janelas.
+    return partes
+      .flat()
+      .sort((a, b) => b.id - a.id)
+      .map(normalizarProposicaoResumo);
   }
 
   /** Detalhe completo: junta detalhe, autores, tramitações e temas. */
