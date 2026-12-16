@@ -221,6 +221,8 @@ export class ClienteCamara {
         this.lista<VotacaoCamaraDto>('/votacoes', this.ttlPorPeriodo(janela), {
           ...filtros,
           ...janela,
+          // `/votacoes` não inclui `dataFim` no resultado (as outras rotas incluem).
+          dataFim: janela.dataFim && somarDias(janela.dataFim, 1),
           ordem: 'DESC',
           ordenarPor: 'dataHoraRegistro',
         }),

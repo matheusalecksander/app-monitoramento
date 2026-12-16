@@ -77,13 +77,21 @@ describe('ClienteCamara', () => {
     expect(v.every((x) => x.casa === 'camara')).toBe(true);
   });
 
+  it('pede um dia a mais em votações, porque a Câmara exclui a data final', async () => {
+    const { cliente, chamadas } = clienteComRotas({ '/votacoes': { dados: [], links: [] } });
+    await cliente.listarVotacoes({ dataInicio: '2026-12-31', dataFim: '2026-12-31' });
+    const busca = new URL(chamadas[0]!).searchParams;
+    expect(busca.get('dataInicio')).toBe('2026-12-31');
+    expect(busca.get('dataFim')).toBe('2027-01-01');
+  });
+
   it('divide votações de mais de 90 dias em janelas sem sobreposição, da mais recente à mais antiga', async () => {
     const votacao = (id: string) => ({ dados: [{ id }], links: [] });
     const fim = '&idOrgao=180&ordem=DESC&ordenarPor=dataHoraRegistro';
     const { cliente, chamadas } = clienteComRotas({
-      [`/votacoes?itens=100&dataInicio=2026-04-04&dataFim=2026-07-03${fim}`]: votacao('3-1'),
-      [`/votacoes?itens=100&dataInicio=2026-01-03&dataFim=2026-04-03${fim}`]: votacao('2-1'),
-      [`/votacoes?itens=100&dataInicio=2026-01-01&dataFim=2026-01-02${fim}`]: votacao('1-1'),
+      [`/votacoes?itens=100&dataInicio=2026-04-04&dataFim=2026-07-04${fim}`]: votacao('3-1'),
+      [`/votacoes?itens=100&dataInicio=2026-01-03&dataFim=2026-04-04${fim}`]: votacao('2-1'),
+      [`/votacoes?itens=100&dataInicio=2026-01-01&dataFim=2026-01-03${fim}`]: votacao('1-1'),
     });
     const v = await cliente.listarVotacoes({
       dataInicio: '2026-01-01',
